@@ -182,8 +182,13 @@ FOOT_TREATMENTS = [
     ("/couples-spa-kakkanad/", "Couples spa"),
     ("/facials-body-care/", "Facials, scrubs &amp; wraps"),
     ("/manicure-pedicure-kakkanad/", "Manicure &amp; pedicure"),
+    ("/aromatherapy-massage-kakkanad/", "Aromatherapy massage"),
+    ("/four-hands-massage-kakkanad/", "Four hands massage"),
+    ("/foot-reflexology-kakkanad/", "Foot reflexology"),
+    ("/head-neck-shoulder-massage-kakkanad/", "Head, neck &amp; shoulder massage"),
 ]
 FOOT_MORE = [
+    ("/spa-prices-kakkanad/", "Full price list"),
     ("/spa-near-infopark/", "Spa near Infopark"),
     ("/offers/", "Offers &amp; memberships"),
     ("/journal/", "Journal"),
@@ -259,6 +264,10 @@ BOOK_KEYS = {
     "balinese-massage-kakkanad": "balinese",
     "sports-massage-kakkanad": "sports",
     "couples-spa-kakkanad": "couples",
+    "aromatherapy-massage-kakkanad": "aroma",
+    "four-hands-massage-kakkanad": "fourhands",
+    "foot-reflexology-kakkanad": "reflexology",
+    "head-neck-shoulder-massage-kakkanad": "nbs",
     "journal/swedish-vs-deep-tissue-massage": "deep",
     "journal/massage-for-neck-and-shoulder-tension-desk-work": "nbs",
 }
@@ -443,26 +452,27 @@ PAGES.append(dict(
 <p>Every full-body massage comes in 60 or 90 minutes. The lower price in each range is the 60-minute session; the higher is 90 minutes.</p>
 """ + prices(
         row("swedish", "/swedish-massage-kakkanad/"),
-        row("aroma"),
+        row("aroma", "/aromatherapy-massage-kakkanad/"),
         row("balinese", "/balinese-massage-kakkanad/"),
         row("deep", "/deep-tissue-massage-kakkanad/"),
         row("sports", "/sports-massage-kakkanad/"),
-        row("fourhands"),
+        row("fourhands", "/four-hands-massage-kakkanad/"),
         row("signature", "/couples-spa-kakkanad/"),
     ) + """
 <h2>Short on time? Express resets</h2>
 <p>Thirty to sixty minutes, made for the evening after work. Pair two areas in one 60-minute session for a little less.</p>
-""" + prices(row("nbs"), row("head"), row("reflexology"), row("foot_head"), row("back_head"), row("fhb"), combo_row("desk"), row("steam")) + """
+""" + prices(row("nbs", "/head-neck-shoulder-massage-kakkanad/"), row("head", "/head-neck-shoulder-massage-kakkanad/"), row("reflexology", "/foot-reflexology-kakkanad/"), row("foot_head"), row("back_head"), row("fhb"), combo_row("desk"), row("steam")) + """
 <h2>Which massage should I choose?</h2>
 <ul>
   <li><strong>First massage, or you simply want to switch off:</strong> <a href="/swedish-massage-kakkanad/">Swedish Restore</a>. Pressure is adjustable from light to firm.</li>
-  <li><strong>Want it softer and scented:</strong> Aromatherapy Calm — slow, gentle strokes with essential oils.</li>
+  <li><strong>Want it softer and scented:</strong> <a href="/aromatherapy-massage-kakkanad/">Aromatherapy Calm</a> — slow, gentle strokes with essential oils.</li>
+  <li><strong>The most indulgent hour:</strong> <a href="/four-hands-massage-kakkanad/">Four Hands</a> — two therapists in one synchronised rhythm.</li>
   <li><strong>Knots in the shoulders, a back that won't let go:</strong> <a href="/deep-tissue-massage-kakkanad/">Deep Tissue Release</a>.</li>
   <li><strong>You run, lift or play:</strong> <a href="/sports-massage-kakkanad/">Sports Recovery</a>.</li>
   <li><strong>You like firm, flowing pressure and acupressure:</strong> <a href="/balinese-massage-kakkanad/">Balinese Harmony</a>.</li>
   <li><strong>Two of you:</strong> the <a href="/couples-spa-kakkanad/">couples suite</a>.</li>
 </ul>
-<p>Still unsure? Our guide to <a href="/journal/swedish-vs-deep-tissue-massage/">Swedish vs deep tissue massage</a> covers the most common question we get — or just tell us on WhatsApp what's bothering you and we'll suggest one.</p>
+<p>Want to compare everything at once? See the <a href="/spa-prices-kakkanad/">full VĀNA price list</a>. Still unsure? Our guide to <a href="/journal/swedish-vs-deep-tissue-massage/">Swedish vs deep tissue massage</a> covers the most common question we get — or just tell us on WhatsApp what's bothering you and we'll suggest one.</p>
 <h2>How a massage at VĀNA works</h2>
 """ + HOW_IT_WORKS + """
 <h2>Good to know</h2>
@@ -576,7 +586,7 @@ PAGES.append(dict(
     faqs=[
         ("How much does a Swedish massage cost at VĀNA?", "₹2,500 for 60 minutes and ₹3,200 for 90 minutes. Aromatherapy Calm is ₹2,600 and ₹3,200."),
         ("Is Swedish massage good for a first-timer?", "Yes — it's the one we suggest most often for a first visit. Your therapist will check pressure early on and adjust as you go."),
-        ("Can I add a steam?", "Yes, a private 15-minute Steam &amp; Shower is ₹500. During our Opening Month offers it's complimentary with any massage on weekday afternoons."),
+        ("Can I add a steam?", "Yes, a private 15-minute Steam &amp; Shower is ₹500 and can be added before or after any massage."),
         ("Will I be comfortable?", "Every treatment room is private with its own bath, and you can ask for a female therapist when you book. Tell us anything that matters — injuries, pregnancy, what to avoid."),
     ],
     related=["deep-tissue-massage-kakkanad", "balinese-massage-kakkanad", "couples-spa-kakkanad"],
@@ -814,27 +824,16 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="offers",
     title="Spa Offers, Memberships & Gift Cards — VĀNA Wellness Spa, Kakkanad",
-    description="Opening Month offers at VĀNA Wellness Spa, Kakkanad (18 Sep – 18 Oct 2026), plus monthly massage memberships from ₹2,000, prepaid tiers with up to 43% extra value, treatment packs and gift cards.",
+    description="Spa memberships, prepaid packs and gift cards at VĀNA Wellness Spa, Kakkanad: monthly massage memberships from ₹2,000, prepaid tiers with up to 43% extra value, treatment packs and gift cards at face value.",
     crumb="Offers &amp; memberships",
-    card_title="Offers &amp; memberships", card_text="Opening Month, memberships, prepaid and gift cards.", card_price="From ₹2,000 / month",
+    card_title="Offers &amp; memberships", card_text="Memberships, prepaid packs and gift cards.", card_price="From ₹2,000 / month",
     eyebrow="Offers · Memberships · Gift cards",
     h1="Offers, memberships &amp; gift cards",
-    lede="Opening Month runs until 18 October 2026. After that, memberships and prepaid tiers are the kindest way to make VĀNA a habit — and gift cards are always at face value.",
-    facts=[("18 Oct", "Opening Month ends"), ("₹2,000", "Memberships from / month"), ("Up to 43%", "Extra prepaid value")],
+    lede="Memberships and prepaid tiers are the kindest way to make VĀNA a habit — and gift cards are always at face value.",
+    facts=[("₹2,000", "Memberships from / month"), ("Up to 43%", "Extra prepaid value"), ("Any amount", "Gift cards at face value")],
     image="/assets/img/brand-wall.jpg", alt="The VĀNA Wellness Spa name on a sunlit plaster wall",
-    cta2="See the offers", cta2_url="#opening-month",
+    cta2="See memberships", cta2_url="#memberships",
     body=section("""
-<h2>Opening Month · 18 September – 18 October 2026</h2>
-<p>Say the offer word when you book so we can set it up before you arrive.</p>
-<div class="prices">
-<div class="price-row"><span class="nm">The Founding Hundred</span><span class="pr">Say "FOUNDING"</span><span class="ds">The first 100 guests of Opening Month become Founding Members for a year: priority on evening slots, Steam &amp; Shower with every massage (already included with Deep Tissue, Sports and the Signature), and once every month, a 60-minute session upgraded to 90 — on us.</span></div>
-<div class="price-row"><span class="nm">Come Back in 14 Days</span><span class="pr">Say "RETURN14"</span><span class="ds">Book your second session within 14 days of your first and a Head &amp; Scalp is added to it, complimentary.</span></div>
-<div class="price-row"><span class="nm">Bring Someone</span><span class="pr">Say "BRING"</span><span class="ds">Bring a first-time friend to a booking: their Steam &amp; Shower is on us, and your next Express is complimentary.</span></div>
-<div class="price-row"><span class="nm">Afternoon Reset</span><span class="pr">Say "AFTERNOON"</span><span class="ds">Weekdays, 11 AM – 4 PM: any massage includes Steam &amp; Shower, free.</span></div>
-<div class="price-row"><span class="nm">Set Aside, Early</span><span class="pr">Say "EARLY"</span><span class="ds">Buy any prepaid tier — Bronze to Platinum — in Opening Month, and your first session is upgraded 60 → 90 minutes, with a Steam &amp; Shower, on us.</span></div>
-</div>
-<p class="price-note">Offers run 18 September – 18 October 2026 and may be combined with each other, not with other promotions. The Founding Hundred closes at guest 100 or 18 October, whichever comes first; Founding benefits run for one year from your first visit. Complimentary add-ons are subject to room availability on the day.</p>
-
 <h2 id="memberships">Memberships · choose your rhythm</h2>
 <div class="prices">
 <div class="price-row"><span class="nm">The Monthly</span><span class="pr">₹2,300 / month</span><span class="ds">One 60-minute Restore massage every month — Swedish, Aromatherapy or Balinese. Steam &amp; Shower included, 10% off anything extra that month, priority on evening slots, one month of rollover.</span></div>
@@ -856,20 +855,224 @@ PAGES.append(dict(
 <div class="price-row"><span class="nm">Together</span><span class="pr">₹15,500</span><span class="ds">Three Couples sessions in the couples suite, steam included. Valid 6 months.</span></div>
 <div class="price-row"><span class="nm">Glow Five · Hands &amp; Feet Five</span><span class="pr">₹11,000 · ₹12,500</span><span class="ds">Five Signature Facials, or five Manicure &amp; Pedicure sessions. Valid 6 months.</span></div>
 </div>
-<p class="price-note">Prepaid value and packs are non-refundable and valid 12 months (packs as shown), redeemable against any treatment. Not combinable with other offers; Founding Member benefits still apply.</p>
+<p class="price-note">Prepaid value and packs are non-refundable and valid 12 months (packs as shown), redeemable against any treatment. Not combinable with other offers.</p>
 
 <h2 id="gift">Gift cards</h2>
 <p>Any amount, any treatment, always at face value. Message us on WhatsApp with the amount and the name to put on it, and we'll arrange it.</p>
-""", sid="opening-month"),
+""", sid="details"),
     faqs=[
-        ("Can I combine Opening Month offers?", "Yes, Opening Month offers can be combined with each other, but not with other promotions."),
         ("Can I share a membership?", "Memberships are personal. The Restore Five pack can be shared with one named person."),
         ("Do you sell gift cards?", "Yes — any amount, at face value. Message us on WhatsApp to arrange one."),
     ],
     related=["massage-kakkanad", "couples-spa-kakkanad", "deep-tissue-massage-kakkanad"],
     book_msg="Hi, I'd like to ask about VĀNA's offers and memberships.",
-    cta_title="Ask about an offer",
-    cta_text="Message us on WhatsApp with the offer word, or ask us which membership suits how often you'd like to come.",
+    cta_title="Ask about a membership",
+    cta_text="Message us on WhatsApp and tell us how often you'd like to come — we'll suggest the membership or pack that suits you.",
+))
+
+PAGES.append(dict(
+    slug="aromatherapy-massage-kakkanad",
+    title="Aromatherapy Massage in Kakkanad — VĀNA Wellness Spa, near Infopark",
+    description="Aromatherapy massage in Kakkanad, Kochi: VĀNA's Aromatherapy Calm — essential oils and slow, gentle strokes for stress and poor sleep. 60 min ₹2,600, 90 min ₹3,200. Private rooms in Athani, near Infopark, open every day.",
+    crumb="Aromatherapy massage", crumbs=[("Massage", SITE + "/massage-kakkanad/")],
+    card_title="Aromatherapy massage", card_text="Essential oils, slow and gentle. The softest landing.", card_price=price_range("aroma"),
+    eyebrow="Aromatherapy Calm · Aromatherapy massage",
+    h1="Aromatherapy massage in Kakkanad",
+    lede="Aromatherapy Calm is the gentlest massage on our menu: essential oils and slow, unhurried strokes that quiet a busy mind. For the weeks when you need rest more than you need knots worked out.",
+    facts=[(inr(2600), "60 minutes"), (inr(3200), "90 minutes"), ("Gentle", "Slow, soft pressure")],
+    image="/assets/img/details-oils.jpg", alt="Essential oils and warm linen prepared for an aromatherapy massage at VĀNA Wellness Spa, Kakkanad",
+    service=dict(name="Aromatherapy Calm — Aromatherapy massage", type="Aromatherapy massage", keys=["aroma"]),
+    body=section("""
+<h2>What aromatherapy massage is</h2>
+<p>An aromatherapy massage pairs a full-body massage with essential oils blended into the massage oil. The strokes are slower and lighter than a Swedish massage, and the pace is deliberately unhurried — the point is to let the nervous system settle, not to work hard into the muscles.</p>
+<p>If you'd like a little more pressure and movement, <a href="/swedish-massage-kakkanad/">Swedish Restore</a> is the closer cousin. If you have a specific knot to deal with, <a href="/deep-tissue-massage-kakkanad/">deep tissue</a> is the better choice.</p>
+<h2>Price</h2>
+""" + prices(row("aroma")) + """
+<h2>Who it's for</h2>
+<ul>
+<li>Stress, a busy mind, a week that won't switch off</li>
+<li>Poor sleep — it suits an evening session</li>
+<li>You find firm pressure uncomfortable</li>
+<li>A gentle first massage</li>
+</ul>
+<p class="note">Tell us about pregnancy, allergies, sensitive skin or anything else that matters when you book, so your therapist can plan the session and the oils around you.</p>
+<h2>What happens in your session</h2>
+""" + HOW_IT_WORKS + """
+<h2>60 or 90 minutes?</h2>
+<p>Sixty minutes covers the back, legs, arms and shoulders. Ninety leaves room for the neck, scalp and feet, and for the slowness that makes an aromatherapy massage work — for ₹600 more. Add a private 15-minute Steam &amp; Shower for ₹500.</p>
+"""),
+    faqs=[
+        ("How much is an aromatherapy massage at VĀNA?", "₹2,600 for 60 minutes and ₹3,200 for 90 minutes. Every price is the full price."),
+        ("Aromatherapy or Swedish massage?", "Both are full-body and relaxing. Aromatherapy Calm is slower and gentler, with essential oils; Swedish Restore is a little firmer and more active."),
+        ("Is aromatherapy massage good for sleep?", "It's designed to calm rather than to work deep into the muscles, which is why it suits an evening session."),
+        ("Can I ask for a female therapist?", "Yes. Mention it when you book on WhatsApp or by phone and we'll arrange it."),
+    ],
+    related=["swedish-massage-kakkanad", "balinese-massage-kakkanad", "couples-spa-kakkanad"],
+    book_msg="Hi, I'd like to book an Aromatherapy massage at VĀNA.",
+))
+
+PAGES.append(dict(
+    slug="four-hands-massage-kakkanad",
+    title="Four Hands Massage in Kakkanad — VĀNA Wellness Spa, near Infopark",
+    description="Four hands massage in Kakkanad, Kochi: two therapists working in one synchronised rhythm at VĀNA Wellness Spa, Athani. 60 min ₹4,800, 90 min ₹5,800. Private rooms near Infopark, open every day.",
+    crumb="Four hands massage", crumbs=[("Massage", SITE + "/massage-kakkanad/")],
+    card_title="Four hands massage", card_text="Two therapists, one synchronised rhythm.", card_price=price_range("fourhands"),
+    eyebrow="Four Hands · Four hands massage",
+    h1="Four hands massage in Kakkanad",
+    lede="Two therapists, one synchronised rhythm. With four hands working at once, your mind can't follow any single one of them — so it stops trying. Our most indulgent hour.",
+    facts=[(inr(4800), "60 minutes"), (inr(5800), "90 minutes"), ("2 therapists", "Working together")],
+    image="/assets/img/treatment-room.jpg", alt="A private treatment room with its own bath at VĀNA Wellness Spa, Kakkanad",
+    service=dict(name="Four Hands — Four hands massage", type="Four hands massage", keys=["fourhands"]),
+    body=section("""
+<h2>What a four hands massage is</h2>
+<p>In a four hands massage, two therapists work on you at the same time, mirroring each other's strokes — both shoulders at once, both legs at once. The effect is hard to describe until you've had it: the body gets twice the attention, and the mind lets go because there's too much to keep track of.</p>
+<p>Pressure is adjustable, from gentle to firm. Tell us what you'd like when you book and your therapists will agree a sequence before you arrive.</p>
+<h2>Price</h2>
+""" + prices(row("fourhands")) + """
+<h2>Who it's for</h2>
+<ul>
+<li>A birthday, an anniversary, a promotion — an hour that should feel like an occasion</li>
+<li>Regular massage guests who want something different</li>
+<li>A gift — see <a href="/offers/">gift cards</a></li>
+</ul>
+<p>Booking for two people side by side instead? That's the <a href="/couples-spa-kakkanad/">couples suite</a>.</p>
+<h2>What happens in your session</h2>
+""" + HOW_IT_WORKS + """
+<h2>Book a little ahead</h2>
+<p>Because a four hands massage needs two therapists free at the same time, it helps to message us a day or two in advance — especially for evenings and weekends.</p>
+"""),
+    faqs=[
+        ("How much is a four hands massage at VĀNA?", "₹4,800 for 60 minutes and ₹5,800 for 90 minutes."),
+        ("What is a four hands massage?", "Two therapists massage you at the same time, in mirrored, synchronised strokes. It's a full-body massage with twice the hands."),
+        ("Do I need to book in advance?", "It's best to message us a day or two ahead, since we need two therapists free at the same time."),
+        ("Can I choose the pressure?", "Yes — anywhere from gentle to firm. Tell us when you book and your therapists will adjust during the session too."),
+    ],
+    related=["couples-spa-kakkanad", "massage-kakkanad", "offers"],
+    book_msg="Hi, I'd like to book a Four Hands massage at VĀNA.",
+))
+
+PAGES.append(dict(
+    slug="foot-reflexology-kakkanad",
+    title="Foot Reflexology & Foot Massage in Kakkanad — VĀNA Wellness Spa",
+    description="Foot reflexology and foot massage in Kakkanad, Kochi: VĀNA's Reflexology & Foot Restore — pressure-point work for tired feet and lower legs. 30 min ₹700, 45 min ₹1,400. Near Infopark, open every evening.",
+    crumb="Foot reflexology", crumbs=[("Massage", SITE + "/massage-kakkanad/")],
+    card_title="Foot reflexology", card_text="The quickest reset on the menu.", card_price="From " + inr(700),
+    eyebrow="Reflexology &amp; Foot Restore · Foot reflexology",
+    h1="Foot reflexology in Kakkanad",
+    lede="Pressure-point work for tired feet and lower legs — the quickest reset on our menu. Thirty minutes after a long day on your feet, or a long day at a desk, and you walk out lighter.",
+    facts=[(inr(700), "30 minutes"), (inr(1400), "45 minutes"), ("Feet &amp; calves", "Focused work")],
+    image="/assets/img/balcony-lounge.jpg", alt="The green-view lounge at VĀNA Wellness Spa, Athani, Kakkanad",
+    service=dict(name="Reflexology &amp; Foot Restore — Foot reflexology", type="Foot reflexology", keys=["reflexology"]),
+    body=section("""
+<h2>What foot reflexology is</h2>
+<p>Reflexology uses firm thumb and finger pressure on specific points of the feet, combined with massage of the feet, ankles and lower legs. It's one of the most relaxing things you can do in half an hour, and you stay fully clothed apart from your feet.</p>
+<h2>Prices</h2>
+""" + prices(row("reflexology"), row("foot_head"), row("fhb"), combo_row("feet")) + """
+<h2>Who it's for</h2>
+<ul>
+<li>Long days standing or walking</li>
+<li>Heavy, tired legs after travel</li>
+<li>An evening reset when you don't have time for a full massage</li>
+<li>Your first visit, if a full-body massage feels like a lot</li>
+</ul>
+<p class="note">Tell us about any foot injuries, diabetes, circulation problems or pregnancy when you book.</p>
+<h2>Make it longer</h2>
+<p>Pair your feet with a head massage (<em>Foot &amp; Head</em>, 60 min, ₹2,200), or add the back as well (<em>Foot, Head &amp; Back</em>, ₹2,600). <em>Feet First</em> combines a 30-minute reflexology with a Classic Pedicure for ₹2,050 — see <a href="/manicure-pedicure-kakkanad/">manicure &amp; pedicure</a>. For two, the <em>Two of Us</em> combo adds reflexology for both to the <a href="/couples-spa-kakkanad/">Couples Signature</a>.</p>
+<h2>How it works</h2>
+""" + HOW_IT_WORKS),
+    faqs=[
+        ("How much is foot reflexology at VĀNA?", "₹700 for 30 minutes and ₹1,400 for 45 minutes."),
+        ("Do I need to undress for reflexology?", "No. Reflexology only needs your feet and lower legs, so you stay clothed."),
+        ("Can I combine a foot massage with something else?", "Yes. Foot &amp; Head is ₹2,200 for 60 minutes, Foot, Head &amp; Back is ₹2,600, and Feet First adds a Classic Pedicure for ₹2,050."),
+    ],
+    related=["head-neck-shoulder-massage-kakkanad", "manicure-pedicure-kakkanad", "massage-kakkanad"],
+    book_msg="Hi, I'd like to book a Foot Reflexology session at VĀNA.",
+))
+
+PAGES.append(dict(
+    slug="head-neck-shoulder-massage-kakkanad",
+    title="Head, Neck & Shoulder Massage in Kakkanad — VĀNA, near Infopark",
+    description="Head massage and neck, back & shoulder massage in Kakkanad, Kochi, a few minutes from Infopark. 30-minute express sessions from ₹1,000, Desk Rescue combo ₹2,500. VĀNA Wellness Spa, Athani, open every evening.",
+    crumb="Head, neck &amp; shoulder massage", crumbs=[("Massage", SITE + "/massage-kakkanad/")],
+    card_title="Head, neck &amp; shoulders", card_text="Express resets for screen-and-commute tension.", card_price="From " + inr(1000),
+    eyebrow="Express · Head, neck &amp; shoulders",
+    h1="Head, neck &amp; shoulder massage in Kakkanad",
+    lede="Straight to the tension a day at a screen leaves behind — the neck, the upper back, the shoulders, the scalp. Thirty or forty-five minutes on your way home from Infopark, and the evening feels different.",
+    facts=[(inr(1000), "Head &amp; Scalp · 30 min"), (inr(1500), "Neck, Back &amp; Shoulders · 30 min"), (inr(2500), "Desk Rescue combo")],
+    image="/assets/img/massage.jpg", alt="A massage in a warm, low-lit treatment room at VĀNA Wellness Spa, Kakkanad",
+    service=dict(name="Head, neck &amp; shoulder massage", type="Back and shoulder massage", keys=["nbs", "head", "back_head"]),
+    body=section("""
+<h2>Two short treatments, one simple idea</h2>
+<p><strong>Neck, Back &amp; Shoulders</strong> works the areas that carry screen and commute tension — the neck, the upper back and the tops of the shoulders. <strong>Head &amp; Scalp</strong> is a focused head, scalp and neck reset: the fastest way to put down a long day. Choose one, or book both together.</p>
+<h2>Prices</h2>
+""" + prices(row("nbs"), row("head"), row("back_head"), row("fhb"), combo_row("desk")) + """
+<h2>Who it's for</h2>
+<ul>
+<li>Laptop neck, tight shoulders, tension headaches at the end of the day</li>
+<li>Evenings when you don't have time for a full massage</li>
+<li>A lunch-break or after-work reset near Infopark and SmartCity</li>
+</ul>
+<p>If the knots have been there for months, a full <a href="/deep-tissue-massage-kakkanad/">deep tissue massage</a> will reach them better. Our note on <a href="/journal/massage-for-neck-and-shoulder-tension-desk-work/">massage for desk tension</a> explains how to choose.</p>
+<h2>How it works</h2>
+""" + HOW_IT_WORKS),
+    faqs=[
+        ("How much is a head massage at VĀNA?", "Head &amp; Scalp is ₹1,000 for 30 minutes. Neck, Back &amp; Shoulders is ₹1,500 for 30 minutes and ₹1,800 for 45. Back &amp; Head together is ₹2,200 for 60 minutes."),
+        ("What is the Desk Rescue?", "A 45-minute Neck, Back &amp; Shoulders session plus Head &amp; Scalp, for ₹2,500."),
+        ("Can I come straight from work?", "Yes. We're open into the evening every day and a few minutes from Infopark and SmartCity. The last session begins 90 minutes before closing."),
+    ],
+    related=["deep-tissue-massage-kakkanad", "foot-reflexology-kakkanad", "spa-near-infopark"],
+    book_msg="Hi, I'd like to book a Head, Neck & Shoulder session at VĀNA.",
+))
+
+PAGES.append(dict(
+    slug="spa-prices-kakkanad",
+    title="Spa Prices in Kakkanad, Kochi — Full VĀNA Price List",
+    description="The full price list for VĀNA Wellness Spa, Kakkanad: massages from ₹2,500, express sessions from ₹700, couples massage from ₹5,700, facials from ₹2,300, manicure and pedicure from ₹1,400, and combos. Every price is the full price.",
+    crumb="Price list",
+    card_title="Full price list", card_text="Every treatment and combo, with full prices.", card_price="From ₹700",
+    eyebrow="Prices · Every treatment",
+    h1="Spa prices at VĀNA, Kakkanad",
+    lede="Every treatment we offer, with its full price. No hidden extras and no inflated price to discount from — what's written is what you pay.",
+    facts=[("From ₹2,500", "60-minute massage"), ("From ₹700", "Express sessions"), ("From ₹5,700", "Couples massage")],
+    image="/assets/img/hero-reception.jpg", alt="The reception at VĀNA Wellness Spa, Kakkanad — warm wood, soft light and greenery",
+    cta2="See the prices", cta2_url="#details",
+    body=section("""
+<h2>Massage · 60 / 90 minutes</h2>
+""" + prices(
+        row("swedish", "/swedish-massage-kakkanad/"),
+        row("aroma", "/aromatherapy-massage-kakkanad/"),
+        row("balinese", "/balinese-massage-kakkanad/"),
+        row("deep", "/deep-tissue-massage-kakkanad/"),
+        row("sports", "/sports-massage-kakkanad/"),
+        row("fourhands", "/four-hands-massage-kakkanad/"),
+    ) + """
+<h2>Signature &amp; couples</h2>
+""" + prices(row("signature", "/couples-spa-kakkanad/"), row("couples", "/couples-spa-kakkanad/")) + """
+<h2>Express · 30 to 60 minutes</h2>
+""" + prices(
+        row("nbs", "/head-neck-shoulder-massage-kakkanad/"),
+        row("head", "/head-neck-shoulder-massage-kakkanad/"),
+        row("reflexology", "/foot-reflexology-kakkanad/"),
+        row("foot_head"), row("back_head"), row("fhb"), row("detan"), row("steam"),
+    ) + """
+<h2>Face &amp; body</h2>
+""" + prices(row("facial_deep", "/facials-body-care/"), row("facial_hyd", "/facials-body-care/"), row("facial_sig", "/facials-body-care/"),
+             row("scrub", "/facials-body-care/"), row("wrap", "/facials-body-care/"), row("scrub_wrap", "/facials-body-care/")) + """
+<h2>Hands &amp; feet</h2>
+""" + prices(row("mani", "/manicure-pedicure-kakkanad/"), row("mani_lux", "/manicure-pedicure-kakkanad/"), row("pedi", "/manicure-pedicure-kakkanad/"),
+             row("pedi_lux", "/manicure-pedicure-kakkanad/"), row("mani_pedi", "/manicure-pedicure-kakkanad/")) + """
+<h2>Combos</h2>
+""" + prices(*[combo_row(k) for k in ("desk", "feet", "evening", "polished", "halfday", "afternoon", "two")]) + """
+<p>Coming regularly? <a href="/offers/">Memberships and prepaid packs</a> bring the price down. Prefer a printable copy? <a href="/assets/vana-treatment-menu.pdf" target="_blank" rel="noopener">Download the menu (PDF)</a>.</p>
+"""),
+    faqs=[
+        ("How much does a spa massage cost in Kakkanad at VĀNA?", "A 60-minute full-body massage is ₹2,500–3,000 and 90 minutes is ₹3,200–3,500, depending on the style. Express sessions start at ₹700."),
+        ("How much is a couples massage?", "The Couples Signature — scrub, massage and a private steam, side by side in the couples suite — is ₹5,700 for 90 minutes and ₹6,500 for 120 minutes."),
+        ("Are there any extra charges?", "No. Every price shown is the full price. A private Steam &amp; Shower is an optional ₹500 add-on, and is included with Deep Tissue, Sports and the Signature."),
+        ("How can I pay?", "Cash, UPI, and credit or debit cards."),
+    ],
+    related=["massage-kakkanad", "couples-spa-kakkanad", "offers"],
+    book_msg="Hi, I'd like to book a session at VĀNA.",
 ))
 
 # ── Journal ──────────────────────────────────────────────────────────────────
