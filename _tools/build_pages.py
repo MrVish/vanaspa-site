@@ -25,6 +25,8 @@ EMAIL = "hello@vanaspa.com"
 EMAIL_2 = "vana.serene.llp@gmail.com"
 ADDRESS_LINES = ["E Tower, 1st &amp; 2nd Floor, Kollamkudimugal Road", "Athani, Kakkanad, Kochi 682030"]
 MAPS_URL = "https://share.google/J33BrEqedsUDC5wgM"
+# Online booking (Dingg / Zodule): live availability, books into the same calendar the team uses
+BOOK_URL = "https://vana-wellness-spa-kollamkudimugal-rd-athani-kakkanad.book.zodule.ai/"
 INSTAGRAM = "https://www.instagram.com/vana_wellness_spa/"
 REVIEW_URL = "https://g.page/r/CfdIXf59w68UEBM/review"
 
@@ -209,9 +211,9 @@ def header(book_msg):
     <a href="/couples-spa-kakkanad/">Couples</a>
     <a href="/offers/">Offers</a>
     <a href="/#visit">Visit</a>
-    <a class="head-cta" href="{wa}" target="_blank" rel="noopener">Book on WhatsApp</a>
+    <a class="head-cta" href="{book}" target="_blank" rel="noopener">Book online</a>
   </nav>
-</header>""".format(wa=wa(book_msg))
+</header>""".format(book=BOOK_URL)
 
 
 def footer():
@@ -257,36 +259,20 @@ VISIT = """<section class="band band-sand" id="visit">
 </section>""".format(a0=ADDRESS_LINES[0], a1=ADDRESS_LINES[1], maps=MAPS_URL, tel=PHONE_TEL, phone=PHONE_DISPLAY, e1=EMAIL, e2=EMAIL_2)
 
 
-# Treatment the home-page booking form should preselect, per page (see "?book=" in index.html)
-BOOK_KEYS = {
-    "deep-tissue-massage-kakkanad": "deep",
-    "swedish-massage-kakkanad": "swedish",
-    "balinese-massage-kakkanad": "balinese",
-    "sports-massage-kakkanad": "sports",
-    "couples-spa-kakkanad": "couples",
-    "aromatherapy-massage-kakkanad": "aroma",
-    "four-hands-massage-kakkanad": "fourhands",
-    "foot-reflexology-kakkanad": "reflexology",
-    "head-neck-shoulder-massage-kakkanad": "nbs",
-    "journal/swedish-vs-deep-tissue-massage": "deep",
-    "journal/massage-for-neck-and-shoulder-tension-desk-work": "nbs",
-}
-
-
-def cta_band(title, text, book_msg, book_key=""):
-    form_url = "/?book={}#book".format(book_key) if book_key else "/#book"
+def cta_band(title, text, book_msg):
     return """<section class="band band-forest cta-band" id="book">
   <div class="wrap">
     <p class="eyebrow">Book</p>
     <h2 style="margin-top:12px">{title}</h2>
     <p>{text}</p>
     <div class="p-ctas">
-      <a class="btn btn-primary" href="{wa}" target="_blank" rel="noopener">{svg}Book on WhatsApp</a>
-      <a class="btn btn-light" href="{form_url}">Pick a day &amp; time</a>
+      <a class="btn btn-primary" href="{book}" target="_blank" rel="noopener">Book online</a>
+      <a class="btn btn-light" href="{wa}" target="_blank" rel="noopener">{svg}WhatsApp us</a>
       <a class="btn btn-light" href="tel:{tel}">Call {phone}</a>
     </div>
+    <p class="cta-note">Online booking shows which slots are free, so you can pick one that suits you.</p>
   </div>
-</section>""".format(title=title, text=text, wa=wa(book_msg), svg=WA_SVG, form_url=form_url, tel=PHONE_TEL, phone=PHONE_DISPLAY)
+</section>""".format(title=title, text=text, book=BOOK_URL, wa=wa(book_msg), svg=WA_SVG, tel=PHONE_TEL, phone=PHONE_DISPLAY)
 
 
 def related_html(slugs):
@@ -353,7 +339,7 @@ def render(p):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7RVEWWMJKN"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-7RVEWWMJKN');
-document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href'),ev=/wa\.me\//.test(h)?'whatsapp_click':/^tel:/.test(h)?'phone_click':/^mailto:/.test(h)?'email_click':/share\.google|google\.[a-z.]+\/maps/.test(h)?'directions_click':null;if(!ev)return;var s=a.closest('section[id],header,footer,.float-actions,.fa-wa,nav');gtag('event',ev,{{link_location:s?(s.id||s.className.split(' ')[0]||s.tagName.toLowerCase()):'page',link_text:(a.textContent.trim()||a.getAttribute('aria-label')||'').slice(0,60)}});}});</script>
+document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href'),ev=/wa\.me\//.test(h)?'whatsapp_click':/^tel:/.test(h)?'phone_click':/^mailto:/.test(h)?'email_click':/share\.google|google\.[a-z.]+\/maps/.test(h)?'directions_click':/zodule\.ai/.test(h)?'book_online_click':null;if(!ev)return;var s=a.closest('section[id],header,footer,.float-actions,.fa-wa,nav');gtag('event',ev,{{link_location:s?(s.id||s.className.split(' ')[0]||s.tagName.toLowerCase()):'page',link_text:(a.textContent.trim()||a.getAttribute('aria-label')||'').slice(0,60)}});}});</script>
 <title>{title_e}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
@@ -390,7 +376,7 @@ document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.
       <p class="p-lede">{lede}</p>
       {facts}
       <div class="p-ctas">
-        <a class="btn btn-primary" href="{wa}" target="_blank" rel="noopener">{svg}Book on WhatsApp</a>
+        <a class="btn btn-primary" href="{book}" target="_blank" rel="noopener">Book online</a>
         <a class="btn btn-dark" href="{cta2_url}">{cta2}</a>
       </div>
     </div>
@@ -413,10 +399,10 @@ document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.
 """.format(
         title_e=html.escape(p["title"], quote=True), desc=html.escape(p["description"], quote=True), url=url, site=SITE, image=p["image"],
         ogtype="article" if p.get("article") else "website", ld=ld, header=header(book_msg), crumbs=crumb_html,
-        eyebrow=p["eyebrow"], h1=p["h1"], lede=p["lede"], facts=facts, wa=wa(book_msg), svg=WA_SVG,
+        eyebrow=p["eyebrow"], h1=p["h1"], lede=p["lede"], facts=facts, wa=wa(book_msg), svg=WA_SVG, book=BOOK_URL,
         cta2_url=p.get("cta2_url", "#details"), cta2=p.get("cta2", "Prices &amp; details"),
         alt=html.escape(p["alt"], quote=True), body=p["body"], faqs=faqs,
-        cta=cta_band(p.get("cta_title", "Book your session"), p.get("cta_text", "Message us on WhatsApp with a day and time. We'll confirm your slot, then send three short questions the day before so your therapist is ready when you arrive."), book_msg, BOOK_KEYS.get(p["slug"], "")),
+        cta=cta_band(p.get("cta_title", "Book your session"), p.get("cta_text", "Book online and pick a free slot, or message us on WhatsApp with a day and time and we'll confirm it. Either way, we send three short questions the day before so your therapist is ready when you arrive."), book_msg),
         related=related, visit=VISIT, footer=footer())
 
 
