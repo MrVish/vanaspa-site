@@ -39,9 +39,9 @@ MENU = {
     "deep":        {"name": "Deep Tissue Release", "generic": "Deep tissue massage", "prices": {60: 2800, 90: 3500}, "steam": True},
     "sports":      {"name": "Sports Recovery",     "generic": "Sports massage",      "prices": {60: 3000, 90: 3500}, "steam": True},
     "fourhands":   {"name": "Four Hands",          "generic": "Four hands massage",  "prices": {60: 4800, 90: 5800}},
-    "signature":   {"name": "Signature (alone)",    "generic": "Scrub, massage & private steam", "prices": {120: 3800}, "steam": True},
-    "couples":     {"name": "Couples Signature",   "generic": "Couples massage",     "prices": {90: 5700, 120: 6500}, "steam": True},
-    "reflexology": {"name": "Reflexology & Foot Restore", "generic": "Foot reflexology", "prices": {30: 700, 45: 1400}},
+    "signature":   {"name": "Signature (alone)",    "generic": "Scrub, massage & private steam", "prices": {90: 3800}, "steam": True},
+    "couples":     {"name": "Couples Signature",   "generic": "Couples massage",     "prices": {90: 6500}, "steam": True},
+    "reflexology": {"name": "Reflexology & Foot Restore", "generic": "Foot reflexology", "prices": {40: 1400}},
     "head":        {"name": "Head & Scalp",        "generic": "Head massage",        "prices": {30: 1000}},
     "nbs":         {"name": "Neck, Back & Shoulders", "generic": "Back and shoulder massage", "prices": {30: 1500, 45: 1800}},
     "detan":       {"name": "De-Tan",              "generic": "De-tan body treatment", "prices": {30: 1200}},
@@ -80,8 +80,8 @@ DESCRIPTIONS = {
     "sports": "Targeted work for overused muscles — warm-up, release, recover. For runners, gym regulars and weekend athletes.",
     "fourhands": "Two therapists, one synchronised rhythm. Twice the hands, half the thinking — our most indulgent hour.",
     "signature": "Our finest ritual — scrub, massage and a private 15-minute steam &amp; shower, for one.",
-    "couples": "The Signature ritual side by side in the couples suite, which has its own steam and shower.",
-    "reflexology": "Pressure-point work for tired feet and lower legs. The quickest reset on the menu.",
+    "couples": "The Signature ritual for two, side by side in the couples suite, which has its own steam and shower.",
+    "reflexology": "Pressure-point work for tired feet and lower legs. A quiet reset on the menu.",
     "head": "A focused head, scalp and neck reset. The fastest way to put down a long day.",
     "nbs": "Straight to screen-and-commute tension — neck, upper back, shoulders. In and out, lighter.",
     "detan": "A brightening body treatment for sun-tired skin.",
@@ -470,7 +470,7 @@ PAGES.append(dict(
 </ul>
 """),
     faqs=[
-        ("How much does a massage cost at VĀNA in Kakkanad?", "A 60-minute full-body massage is ₹2,500–3,000 depending on the style, and 90 minutes is ₹3,200–3,500. Express sessions start at ₹700 for 30 minutes of reflexology. Prices shown are the full price."),
+        ("How much does a massage cost at VĀNA in Kakkanad?", "A 60-minute full-body massage is ₹2,500–3,000 depending on the style, and 90 minutes is ₹3,200–3,500. Express sessions start at ₹1,000 for 30 minutes of Head & Scalp. Prices shown are the full price."),
         ("Which massage is best for neck and shoulder pain from desk work?", "Deep Tissue Release if the tension is long-standing, or a 30/45-minute Neck, Back &amp; Shoulders session if you want a quick reset after work. See our note on <a href=\"/journal/massage-for-neck-and-shoulder-tension-desk-work/\">massage for desk tension</a>."),
         ("Can I ask for a female therapist?", "Yes. Mention it when you book on WhatsApp or by phone and we'll arrange it."),
         ("How late can I book a massage?", "We're open until 9 PM Monday to Thursday and 9:30 PM Friday to Sunday. The last session begins 90 minutes before closing."),
@@ -660,13 +660,13 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="couples-spa-kakkanad",
     title="Couples Spa & Couples Massage in Kakkanad — VĀNA Wellness Spa",
-    description="Couples massage in Kakkanad, Kochi: VĀNA's private couples suite with its own steam and shower. Couples Signature — scrub, massage and steam side by side — 90 min ₹5,700, 120 min ₹6,500. Near Infopark, open every day.",
+    description="Couples massage in Kakkanad, Kochi: VĀNA's private couples suite with its own steam and shower. Couples Signature — scrub, massage and steam side by side — 90 min ₹6,500 for two. Near Infopark, open every day.",
     crumb="Couples spa",
-    card_title="Couples spa", card_text="A private suite with its own steam and shower.", card_price="From ₹5,700 for two",
+    card_title="Couples spa", card_text="A private suite with its own steam and shower.", card_price="₹6,500 for two · 90 min",
     eyebrow="The Couples Suite · Kakkanad",
     h1="Couples spa in Kakkanad",
     lede="One private suite for two, with its own steam and shower. The Signature ritual — scrub, massage and a private steam — side by side, for an anniversary, a birthday, or a Tuesday that earned it.",
-    facts=[(inr(5700), "90 min, for two"), (inr(6500), "120 min, for two"), ("Private", "Steam &amp; shower in-suite")],
+    facts=[(inr(6500), "90 min, for two"), ("Private", "Steam &amp; shower in-suite")],
     image="/assets/img/couples-suite.jpg", alt="The couples suite at VĀNA Wellness Spa, Kakkanad — two massage tables in warm light with a private steam and shower",
     service=dict(name="Couples massage — Couples Signature", type="Couples massage", keys=["couples", "fourhands", "signature"]),
     body=section("""
@@ -693,7 +693,7 @@ PAGES.append(dict(
 <p>Gift cards are available at face value. See <a href="/offers/">gift cards and prepaid</a>.</p>
 """),
     faqs=[
-        ("How much is a couples massage at VĀNA?", "The Couples Signature is ₹5,700 for 90 minutes and ₹6,500 for 120 minutes, for both of you, including the private steam. Two of Us — 90 minutes plus a 30-minute reflexology each — is ₹6,400."),
+        ("How much is a couples massage at VĀNA?", "The Couples Signature is ₹6,500 for 90 minutes, for both of you, including the private steam. Two of Us — 90 minutes plus a 30-minute reflexology each — is ₹6,400."),
         ("Can we have different pressures?", "Yes. You each have your own therapist, and each of you answers the intake questions separately."),
         ("Does the couples suite have a steam room?", "Yes, the suite has its own private steam and shower, and the Couples Signature includes 15 minutes in it."),
         ("Can I book the couples suite for an anniversary or birthday?", "Of course — tell us when you book so we can prepare the room."),
@@ -771,13 +771,13 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="spa-near-infopark",
     title="Spa near Infopark, Kochi — Evening Massage in Kakkanad | VĀNA",
-    description="A wellness spa a few minutes from Infopark and SmartCity, Kochi. VĀNA in Athani, Kakkanad is open every day until 9–9:30 PM, with 30-minute express resets from ₹700, full massages from ₹2,500 and parking on site.",
+    description="A wellness spa a few minutes from Infopark and SmartCity, Kochi. VĀNA in Athani, Kakkanad is open every day until 9–9:30 PM, with 30-minute express resets from ₹1,000, full massages from ₹2,500 and parking on site.",
     crumb="Spa near Infopark",
-    card_title="Spa near Infopark", card_text="After-work massage, open until 9:30 PM.", card_price="From ₹700",
+    card_title="Spa near Infopark", card_text="After-work massage, open until 9:30 PM.", card_price="From ₹1,000",
     eyebrow="After work · Near Infopark &amp; SmartCity",
     h1="A spa near Infopark, open into the evening",
     lede="VĀNA is in Athani, Kakkanad — a few minutes from Infopark and SmartCity, with parking on site. We're open every day until 9 PM, and until 9:30 PM Friday to Sunday, so the detour home is short and the evening is still yours.",
-    facts=[("Until 9:30 PM", "Fri – Sun"), ("From ₹700", "30-min express"), ("On site", "Parking")],
+    facts=[("Until 9:30 PM", "Fri – Sun"), ("From ₹1,000", "30-min express"), ("On site", "Parking")],
     image="/assets/img/hero-reception.jpg", alt="The reception at VĀNA Wellness Spa in Athani, Kakkanad, near Infopark",
     service=dict(name="After-work massage near Infopark", type="Massage therapy", keys=["nbs", "head", "reflexology", "deep"]),
     body=section("""
@@ -940,18 +940,18 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="foot-reflexology-kakkanad",
     title="Foot Reflexology & Foot Massage in Kakkanad — VĀNA Wellness Spa",
-    description="Foot reflexology and foot massage in Kakkanad, Kochi: VĀNA's Reflexology & Foot Restore — pressure-point work for tired feet and lower legs. 30 min ₹700, 45 min ₹1,400. Near Infopark, open every evening.",
+    description="Foot reflexology and foot massage in Kakkanad, Kochi: VĀNA's Reflexology & Foot Restore — pressure-point work for tired feet and lower legs. 40 min ₹1,400. Near Infopark, open every evening.",
     crumb="Foot reflexology", crumbs=[("Massage", SITE + "/massage-kakkanad/")],
-    card_title="Foot reflexology", card_text="The quickest reset on the menu.", card_price="From " + inr(700),
+    card_title="Foot reflexology", card_text="A quiet reset for tired feet.", card_price="₹1,400 · 40 min",
     eyebrow="Reflexology &amp; Foot Restore · Foot reflexology",
     h1="Foot reflexology in Kakkanad",
-    lede="Pressure-point work for tired feet and lower legs — the quickest reset on our menu. Thirty minutes after a long day on your feet, or a long day at a desk, and you walk out lighter.",
-    facts=[(inr(700), "30 minutes"), (inr(1400), "45 minutes"), ("Feet &amp; calves", "Focused work")],
+    lede="Pressure-point work for tired feet and lower legs — a quiet reset on our menu. Forty minutes after a long day on your feet, or a long day at a desk, and you walk out lighter.",
+    facts=[(inr(1400), "40 minutes"), ("Feet &amp; calves", "Focused work")],
     image="/assets/img/balcony-lounge.jpg", alt="The green-view lounge at VĀNA Wellness Spa, Athani, Kakkanad",
     service=dict(name="Reflexology &amp; Foot Restore — Foot reflexology", type="Foot reflexology", keys=["reflexology"]),
     body=section("""
 <h2>What foot reflexology is</h2>
-<p>Reflexology uses firm thumb and finger pressure on specific points of the feet, combined with massage of the feet, ankles and lower legs. It's one of the most relaxing things you can do in half an hour, and you stay fully clothed apart from your feet.</p>
+<p>Reflexology uses firm thumb and finger pressure on specific points of the feet, combined with massage of the feet, ankles and lower legs. It's one of the most relaxing things you can do in forty minutes, and you stay fully clothed apart from your feet.</p>
 <h2>Prices</h2>
 """ + prices(row("reflexology"), row("foot_head"), row("fhb"), combo_row("feet")) + """
 <h2>Who it's for</h2>
@@ -967,7 +967,7 @@ PAGES.append(dict(
 <h2>How it works</h2>
 """ + HOW_IT_WORKS),
     faqs=[
-        ("How much is foot reflexology at VĀNA?", "₹700 for 30 minutes and ₹1,400 for 45 minutes."),
+        ("How much is foot reflexology at VĀNA?", "₹1,400 for 40 minutes."),
         ("Do I need to undress for reflexology?", "No. Reflexology only needs your feet and lower legs, so you stay clothed."),
         ("Can I combine a foot massage with something else?", "Yes. Foot &amp; Head is ₹2,200 for 60 minutes, Foot, Head &amp; Back is ₹2,600, and Feet First adds a Classic Pedicure for ₹2,050."),
     ],
@@ -1013,13 +1013,13 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="spa-prices-kakkanad",
     title="Spa Prices in Kakkanad, Kochi — Full VĀNA Price List",
-    description="The full price list for VĀNA Wellness Spa, Kakkanad: massages from ₹2,500, express sessions from ₹700, couples massage from ₹5,700, facials from ₹2,300, manicure and pedicure from ₹1,400, and combos. Every price is the full price.",
+    description="The full price list for VĀNA Wellness Spa, Kakkanad: massages from ₹2,500, express sessions from ₹1,000, Couples Signature ₹6,500 for two, facials from ₹2,300, manicure and pedicure from ₹1,400, and combos. Every price is the full price.",
     crumb="Price list",
-    card_title="Full price list", card_text="Every treatment and combo, with full prices.", card_price="From ₹700",
+    card_title="Full price list", card_text="Every treatment and combo, with full prices.", card_price="From ₹1,000",
     eyebrow="Prices · Every treatment",
     h1="Spa prices at VĀNA, Kakkanad",
     lede="Every treatment we offer, with its full price. No hidden extras and no inflated price to discount from — what's written is what you pay.",
-    facts=[("From ₹2,500", "60-minute massage"), ("From ₹700", "Express sessions"), ("From ₹5,700", "Couples massage")],
+    facts=[("From ₹2,500", "60-minute massage"), ("From ₹1,000", "Express sessions"), ("₹6,500", "Couples Signature for two")],
     image="/assets/img/hero-reception.jpg", alt="The reception at VĀNA Wellness Spa, Kakkanad — warm wood, soft light and greenery",
     cta2="See the prices", cta2_url="#details",
     body=section("""
@@ -1052,8 +1052,8 @@ PAGES.append(dict(
 <p>Coming regularly? <a href="/offers/">Memberships and prepaid packs</a> bring the price down. Prefer a printable copy? <a href="/assets/vana-treatment-menu.pdf" target="_blank" rel="noopener">Download the menu (PDF)</a>.</p>
 """),
     faqs=[
-        ("How much does a spa massage cost in Kakkanad at VĀNA?", "A 60-minute full-body massage is ₹2,500–3,000 and 90 minutes is ₹3,200–3,500, depending on the style. Express sessions start at ₹700."),
-        ("How much is a couples massage?", "The Couples Signature — scrub, massage and a private steam, side by side in the couples suite — is ₹5,700 for 90 minutes and ₹6,500 for 120 minutes."),
+        ("How much does a spa massage cost in Kakkanad at VĀNA?", "A 60-minute full-body massage is ₹2,500–3,000 and 90 minutes is ₹3,200–3,500, depending on the style. Express sessions start at ₹1,000."),
+        ("How much is a couples massage?", "The Couples Signature — scrub, massage and a private steam, side by side in the couples suite — is ₹6,500 for 90 minutes, for two."),
         ("Are there any extra charges?", "No. Every price shown is the full price. A private Steam &amp; Shower is an optional ₹500 add-on, and is included with Deep Tissue, Sports and the Signature."),
         ("How can I pay?", "Cash, UPI, and credit or debit cards."),
     ],
