@@ -47,7 +47,7 @@ Google review link (already filled in below): https://g.page/r/CfdIXf59w68UEBM/r
 *Then suggest:* switching off or first massage → **Swedish** (link vanaspa.com/swedish-massage-kakkanad/);
 knots and desk tension → **Deep Tissue** (vanaspa.com/deep-tissue-massage-kakkanad/); training →
 **Sports** (vanaspa.com/sports-massage-kakkanad/); two people → **Couples**
-(vanaspa.com/couples-spa-kakkanad/); short on time → **Neck, Back & Shoulders** or **Desk Rescue**.
+(vanaspa.com/couples-spa-kakkanad/); short on time → **Neck, Back & Shoulders** or **Back & Head**.
 
 ### `/location` — Directions
 > We're at E Tower, 1st & 2nd Floor, Kollamkudimugal Road, Athani, Kakkanad — a few minutes from Infopark.

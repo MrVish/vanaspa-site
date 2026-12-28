@@ -48,7 +48,6 @@ MENU = {
     "steam":       {"name": "Steam & Shower",      "generic": "Private steam",       "prices": {15: 500}},
     "foot_head":   {"name": "Foot & Head",         "generic": "Express combination", "prices": {60: 2200}},
     "back_head":   {"name": "Back & Head",         "generic": "Express combination", "prices": {60: 2200}},
-    "fhb":         {"name": "Foot, Head & Back",   "generic": "Express combination", "prices": {60: 2600}},
     "facial_deep": {"name": "Deep Cleanse Facial", "generic": "Facial",              "prices": {45: 2300}},
     "facial_hyd":  {"name": "Hydrating Facial",    "generic": "Facial",              "prices": {60: 2300}},
     "facial_sig":  {"name": "VĀNA Signature Facial", "generic": "Facial",            "prices": {60: 2500}},
@@ -63,14 +62,12 @@ MENU = {
 }
 
 COMBOS = {
-    "desk":      ("Desk Rescue", "Neck, Back &amp; Shoulders 45 + Head &amp; Scalp", 2500),
-    "feet":      ("Feet First", "Reflexology 30 + Classic Pedicure", 2050),
-    "evening":   ("The Long Evening", "90-minute massage + VĀNA Signature Facial", 5100),
-    "polished":  ("Polished", "90-minute massage + Forest Scrub", 4850),
-    "halfday":   ("Half Day", "90-minute massage + Forest Scrub + Cocoon Wrap", 6800),
-    "afternoon": ("The Whole Afternoon", "90-minute massage + Scrub + Wrap + Manicure &amp; Pedicure", 9300),
-    "two":       ("Two of Us", "Couples Signature, 90 min + Reflexology 30 for both", 6400),
+    "combo_scrub": ("Massage + Scrub", "Swedish Restore + Forest Scrub", 4200, 105),
+    "combo_facial": ("Massage + Facial", "Swedish Restore + Deep Cleanse Facial", 4300, 105),
+    "combo_detan_facial": ("Massage + De-Tan + Facial", "Swedish Restore + De-Tan + Deep Cleanse Facial", 5400, 135),
+    "combo_scrub_facial": ("Massage + Scrub + Facial", "Swedish Restore + Forest Scrub + Deep Cleanse Facial", 6300, 150),
 }
+COMBO_NOTE = "All combos include a 60-minute Swedish Restore massage by default. Upgrade to Deep Tissue for +₹400, or a 90-minute massage for +₹600. Upgrades can be combined (+₹1,000 total); durations shown are for the Swedish 60-minute base."
 
 DESCRIPTIONS = {
     "swedish": "Long, warm strokes that settle the whole nervous system. The classic, for good reason.",
@@ -137,8 +134,8 @@ def row(key, link=None, extra=""):
 
 
 def combo_row(key):
-    n, d, p = COMBOS[key]
-    return '<div class="price-row"><span class="nm">{}</span><span class="pr">{}</span><span class="ds">{}</span></div>'.format(n, inr(p), d)
+    n, d, p, minutes = COMBOS[key]
+    return '<div class="price-row"><span class="nm">{}</span><span class="pr">{}</span><span class="ds">{}</span></div>'.format(n, inr(p), d + ' · {} min'.format(minutes))
 
 
 def prices(*rows, note="Every price is the full price — what's written is what you pay."):
@@ -447,7 +444,7 @@ PAGES.append(dict(
     ) + """
 <h2>Short on time? Express resets</h2>
 <p>Thirty to sixty minutes, made for the evening after work. Pair two areas in one 60-minute session for a little less.</p>
-""" + prices(row("nbs", "/head-neck-shoulder-massage-kakkanad/"), row("head", "/head-neck-shoulder-massage-kakkanad/"), row("reflexology", "/foot-reflexology-kakkanad/"), row("foot_head"), row("back_head"), row("fhb"), combo_row("desk"), row("steam")) + """
+""" + prices(row("nbs", "/head-neck-shoulder-massage-kakkanad/"), row("head", "/head-neck-shoulder-massage-kakkanad/"), row("reflexology", "/foot-reflexology-kakkanad/"), row("foot_head"), row("back_head"), row("steam")) + """
 <h2>Which massage should I choose?</h2>
 <ul>
   <li><strong>First massage, or you simply want to switch off:</strong> <a href="/swedish-massage-kakkanad/">Swedish Restore</a>. Pressure is adjustable from light to firm.</li>
@@ -607,7 +604,7 @@ PAGES.append(dict(
 <h2>What happens in your session</h2>
 """ + HOW_IT_WORKS + """
 <h2>Make an evening of it</h2>
-<p>Pair a 90-minute massage with a Forest Scrub (<em>Polished</em>, ₹4,850) or a VĀNA Signature Facial (<em>The Long Evening</em>, ₹5,100). See <a href="/facials-body-care/">facials, scrubs and wraps</a>.</p>
+<p>Our four new massage combos use Swedish Restore by default and can be upgraded to Deep Tissue or 90 minutes. See <a href="/offers/#combos">the combo menu</a>.</p>
 """),
     faqs=[
         ("How much is a Balinese massage at VĀNA?", "₹2,700 for 60 minutes and ₹3,500 for 90 minutes."),
@@ -675,7 +672,6 @@ PAGES.append(dict(
 <h2>Couples treatments and prices</h2>
 """ + prices(
         row("couples"),
-        combo_row("two"),
         row("fourhands", extra="For one guest — two therapists at once."),
         row("signature"),
         note="Prices for two unless shown. The Together pack — three couples sessions in the suite, steam included — is ₹15,500, valid 6 months.") + """
@@ -693,7 +689,7 @@ PAGES.append(dict(
 <p>Gift cards are available at face value. See <a href="/offers/">gift cards and prepaid</a>.</p>
 """),
     faqs=[
-        ("How much is a couples massage at VĀNA?", "The Couples Signature is ₹6,500 for 90 minutes, for both of you, including the private steam. Two of Us — 90 minutes plus a 30-minute reflexology each — is ₹6,400."),
+        ("How much is a couples massage at VĀNA?", "The Couples Signature is ₹6,500 for 90 minutes, for both of you, including the private steam."),
         ("Can we have different pressures?", "Yes. You each have your own therapist, and each of you answers the intake questions separately."),
         ("Does the couples suite have a steam room?", "Yes, the suite has its own private steam and shower, and the Couples Signature includes 15 minutes in it."),
         ("Can I book the couples suite for an anniversary or birthday?", "Of course — tell us when you book so we can prepare the room."),
@@ -723,7 +719,7 @@ PAGES.append(dict(
 <h2>Body scrub &amp; wrap</h2>
 """ + prices(row("scrub"), row("wrap"), row("scrub_wrap"), row("detan")) + """
 <h2>Combine with a massage</h2>
-""" + prices(combo_row("polished"), combo_row("evening"), combo_row("halfday"), combo_row("afternoon")) + """
+""" + prices(*[combo_row(k) for k in COMBOS], note=COMBO_NOTE) + """
 <h2>Good to know</h2>
 <ul>
 <li>Tell us about skin sensitivities, allergies, recent sunburn or recent cosmetic procedures before your treatment.</li>
@@ -754,15 +750,15 @@ PAGES.append(dict(
     service=dict(name="Manicure and pedicure", type="Manicure and pedicure", keys=["mani", "mani_lux", "pedi", "pedi_lux", "mani_pedi"]),
     body=section("""
 <h2>Prices</h2>
-""" + prices(row("mani"), row("mani_lux"), row("pedi"), row("pedi_lux"), row("mani_pedi"), combo_row("feet"), row("reflexology")) + """
+""" + prices(row("mani"), row("mani_lux"), row("pedi"), row("pedi_lux"), row("mani_pedi"), row("reflexology")) + """
 <h2>Classic or Luxury?</h2>
-<p>Classic is the 45-minute essential for regular upkeep. Luxury gives you an extra fifteen minutes of care, for hands and feet that need more than a tidy-up. If your feet are carrying a lot, <em>Feet First</em> pairs a 30-minute reflexology with a Classic Pedicure for ₹2,050.</p>
+<p>Classic is the 45-minute essential for regular upkeep. Luxury gives you an extra fifteen minutes of care, for hands and feet that need more than a tidy-up.</p>
 <h2>Regulars</h2>
 <p>Hands &amp; Feet Five — five Manicure &amp; Pedicure sessions — is ₹12,500, valid 6 months. See <a href="/offers/">prepaid packs</a>.</p>
 """),
     faqs=[
         ("How much is a manicure and pedicure at VĀNA?", "Classic Manicure ₹1,400, Classic Pedicure ₹1,600, Luxury Manicure ₹2,000, Luxury Pedicure ₹2,300, or Manicure &amp; Pedicure together (90 minutes) for ₹2,800."),
-        ("Can I combine a pedicure with a massage?", "Yes. The Whole Afternoon combines a 90-minute massage, scrub, wrap and manicure &amp; pedicure for ₹9,300, or just ask us to book them back to back."),
+        ("Can I combine a pedicure with a massage?", "Yes. Ask us to book your massage and pedicure back to back; each is charged at its menu price."),
     ],
     related=["facials-body-care", "massage-kakkanad", "offers"],
     book_msg="Hi, I'd like to book a manicure / pedicure at VĀNA.",
@@ -785,9 +781,9 @@ PAGES.append(dict(
 <p>Most of our guests work in Infopark, SmartCity or around Kakkanad. We shaped the menu around what a day at a desk leaves behind: tight shoulders, a stiff neck, a lower back that aches by six, eyes that need to close.</p>
 <h2>30–45 minute resets</h2>
 <p>When you have an hour, not an evening.</p>
-""" + prices(row("nbs"), row("head"), row("reflexology"), combo_row("desk"), row("fhb"), row("steam")) + """
+""" + prices(row("nbs"), row("head"), row("reflexology"), row("foot_head"), row("back_head"), row("steam")) + """
 <h2>When you have the whole evening</h2>
-""" + prices(row("deep", "/deep-tissue-massage-kakkanad/"), row("swedish", "/swedish-massage-kakkanad/"), combo_row("evening")) + """
+""" + prices(row("deep", "/deep-tissue-massage-kakkanad/"), row("swedish", "/swedish-massage-kakkanad/"), combo_row("combo_facial"), note=COMBO_NOTE) + """
 <p>The last session begins 90 minutes before close — so a 90-minute massage can start at 7:30 PM Monday to Thursday, and 8 PM Friday to Sunday.</p>
 <h2>Timing tips</h2>
 <ul>
@@ -810,7 +806,7 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="offers",
     title="Spa Offers, Memberships & Gift Cards — VĀNA Wellness Spa, Kakkanad",
-    description="Spa memberships from ₹2,000 a month, prepaid tiers with up to 43% extra value, and gift cards at VĀNA Wellness Spa, Kakkanad, Kochi.",
+    description="Massage combos from ₹4,200, memberships from ₹2,000 a month, prepaid tiers and gift cards at VĀNA Wellness Spa, Kakkanad, Kochi.",
     crumb="Offers &amp; memberships",
     card_title="Offers &amp; memberships", card_text="Memberships, prepaid packs and gift cards.", card_price="From ₹2,000 / month",
     eyebrow="Offers · Memberships · Gift cards",
@@ -820,6 +816,8 @@ PAGES.append(dict(
     image="/assets/img/brand-wall.jpg", alt="The VĀNA Wellness Spa name on a sunlit plaster wall",
     cta2="See memberships", cta2_url="#memberships",
     body=section("""
+<h2 id="combos">Massage combos</h2>
+""" + prices(*[combo_row(k) for k in COMBOS], note=COMBO_NOTE) + """
 <h2 id="memberships">Memberships · choose your rhythm</h2>
 <div class="prices">
 <div class="price-row"><span class="nm">The Monthly</span><span class="pr">₹2,300 / month</span><span class="ds">One 60-minute Restore massage every month — Swedish, Aromatherapy or Balinese. Steam &amp; Shower included, 10% off anything extra that month, priority on evening slots, one month of rollover.</span></div>
@@ -847,6 +845,7 @@ PAGES.append(dict(
 <p>Any amount, any treatment, always at face value. Message us on WhatsApp with the amount and the name to put on it, and we'll arrange it.</p>
 """, sid="details"),
     faqs=[
+        ("What massage is included in the combos?", COMBO_NOTE),
         ("Can I share a membership?", "Memberships are personal. The Restore Five pack can be shared with one named person."),
         ("Do you sell gift cards?", "Yes — any amount, at face value. Message us on WhatsApp to arrange one."),
     ],
@@ -953,7 +952,7 @@ PAGES.append(dict(
 <h2>What foot reflexology is</h2>
 <p>Reflexology uses firm thumb and finger pressure on specific points of the feet, combined with massage of the feet, ankles and lower legs. It's one of the most relaxing things you can do in forty minutes, and you stay fully clothed apart from your feet.</p>
 <h2>Prices</h2>
-""" + prices(row("reflexology"), row("foot_head"), row("fhb"), combo_row("feet")) + """
+""" + prices(row("reflexology"), row("foot_head")) + """
 <h2>Who it's for</h2>
 <ul>
 <li>Long days standing or walking</li>
@@ -963,13 +962,13 @@ PAGES.append(dict(
 </ul>
 <p class="note">Tell us about any foot injuries, diabetes, circulation problems or pregnancy when you book.</p>
 <h2>Make it longer</h2>
-<p>Pair your feet with a head massage (<em>Foot &amp; Head</em>, 60 min, ₹2,200), or add the back as well (<em>Foot, Head &amp; Back</em>, ₹2,600). <em>Feet First</em> combines a 30-minute reflexology with a Classic Pedicure for ₹2,050 — see <a href="/manicure-pedicure-kakkanad/">manicure &amp; pedicure</a>. For two, the <em>Two of Us</em> combo adds reflexology for both to the <a href="/couples-spa-kakkanad/">Couples Signature</a>.</p>
+<p>Pair your feet with a head massage (<em>Foot &amp; Head</em>, 60 min, ₹2,200).</p>
 <h2>How it works</h2>
 """ + HOW_IT_WORKS),
     faqs=[
         ("How much is foot reflexology at VĀNA?", "₹1,400 for 40 minutes."),
         ("Do I need to undress for reflexology?", "No. Reflexology only needs your feet and lower legs, so you stay clothed."),
-        ("Can I combine a foot massage with something else?", "Yes. Foot &amp; Head is ₹2,200 for 60 minutes, Foot, Head &amp; Back is ₹2,600, and Feet First adds a Classic Pedicure for ₹2,050."),
+        ("Can I combine a foot massage with something else?", "Yes. Foot &amp; Head is ₹2,200 for 60 minutes."),
     ],
     related=["head-neck-shoulder-massage-kakkanad", "manicure-pedicure-kakkanad", "massage-kakkanad"],
     book_msg="Hi, I'd like to book a Foot Reflexology session at VĀNA.",
@@ -984,14 +983,14 @@ PAGES.append(dict(
     eyebrow="Express · Head, neck &amp; shoulders",
     h1="Head, neck &amp; shoulder massage in Kakkanad",
     lede="Straight to the tension a day at a screen leaves behind — the neck, the upper back, the shoulders, the scalp. Thirty or forty-five minutes on your way home from Infopark, and the evening feels different.",
-    facts=[(inr(1000), "Head &amp; Scalp · 30 min"), (inr(1500), "Neck, Back &amp; Shoulders · 30 min"), (inr(2500), "Desk Rescue combo")],
+    facts=[(inr(1000), "Head &amp; Scalp · 30 min"), (inr(1500), "Neck, Back &amp; Shoulders · 30 min"), (inr(2200), "Back &amp; Head · 60 min")],
     image="/assets/img/massage.jpg", alt="A massage in a warm, low-lit treatment room at VĀNA Wellness Spa, Kakkanad",
     service=dict(name="Head, neck &amp; shoulder massage", type="Back and shoulder massage", keys=["nbs", "head", "back_head"]),
     body=section("""
 <h2>Two short treatments, one simple idea</h2>
 <p><strong>Neck, Back &amp; Shoulders</strong> works the areas that carry screen and commute tension — the neck, the upper back and the tops of the shoulders. <strong>Head &amp; Scalp</strong> is a focused head, scalp and neck reset: the fastest way to put down a long day. Choose one, or book both together.</p>
 <h2>Prices</h2>
-""" + prices(row("nbs"), row("head"), row("back_head"), row("fhb"), combo_row("desk")) + """
+""" + prices(row("nbs"), row("head"), row("back_head")) + """
 <h2>Who it's for</h2>
 <ul>
 <li>Laptop neck, tight shoulders, tension headaches at the end of the day</li>
@@ -1003,7 +1002,7 @@ PAGES.append(dict(
 """ + HOW_IT_WORKS),
     faqs=[
         ("How much is a head massage at VĀNA?", "Head &amp; Scalp is ₹1,000 for 30 minutes. Neck, Back &amp; Shoulders is ₹1,500 for 30 minutes and ₹1,800 for 45. Back &amp; Head together is ₹2,200 for 60 minutes."),
-        ("What is the Desk Rescue?", "A 45-minute Neck, Back &amp; Shoulders session plus Head &amp; Scalp, for ₹2,500."),
+        ("Can I combine back and head massage?", "Back &amp; Head is ₹2,200 for 60 minutes."),
         ("Can I come straight from work?", "Yes. We're open into the evening every day and a few minutes from Infopark and SmartCity. The last session begins 90 minutes before closing."),
     ],
     related=["deep-tissue-massage-kakkanad", "foot-reflexology-kakkanad", "spa-near-infopark"],
@@ -1039,7 +1038,7 @@ PAGES.append(dict(
         row("nbs", "/head-neck-shoulder-massage-kakkanad/"),
         row("head", "/head-neck-shoulder-massage-kakkanad/"),
         row("reflexology", "/foot-reflexology-kakkanad/"),
-        row("foot_head"), row("back_head"), row("fhb"), row("detan"), row("steam"),
+        row("foot_head"), row("back_head"), row("detan"), row("steam"),
     ) + """
 <h2>Face &amp; body</h2>
 """ + prices(row("facial_deep", "/facials-body-care/"), row("facial_hyd", "/facials-body-care/"), row("facial_sig", "/facials-body-care/"),
@@ -1047,8 +1046,8 @@ PAGES.append(dict(
 <h2>Hands &amp; feet</h2>
 """ + prices(row("mani", "/manicure-pedicure-kakkanad/"), row("mani_lux", "/manicure-pedicure-kakkanad/"), row("pedi", "/manicure-pedicure-kakkanad/"),
              row("pedi_lux", "/manicure-pedicure-kakkanad/"), row("mani_pedi", "/manicure-pedicure-kakkanad/")) + """
-<h2>Combos</h2>
-""" + prices(*[combo_row(k) for k in ("desk", "feet", "evening", "polished", "halfday", "afternoon", "two")]) + """
+<h2 id="combos">Combos</h2>
+""" + prices(*[combo_row(k) for k in COMBOS], note=COMBO_NOTE) + """
 <p>Coming regularly? <a href="/offers/">Memberships and prepaid packs</a> bring the price down. Prefer a printable copy? <a href="/assets/vana-treatment-menu.pdf" target="_blank" rel="noopener">Download the menu (PDF)</a>.</p>
 """),
     faqs=[
@@ -1141,7 +1140,7 @@ PAGES.append(dict(
 <h2>Which session to book</h2>
 <ul>
 <li><strong>A quick reset after work:</strong> <em>Neck, Back &amp; Shoulders</em>, 30 min ₹1,500 or 45 min ₹1,800.</li>
-<li><strong>Tension and a headache-y head:</strong> <em>Desk Rescue</em> — Neck, Back &amp; Shoulders 45 + Head &amp; Scalp — ₹2,500.</li>
+<li><strong>Tension and a headache-y head:</strong> <em>Back &amp; Head</em> — 60 minutes, ₹2,200.</li>
 <li><strong>Long-standing knots:</strong> <a href="/deep-tissue-massage-kakkanad/">Deep Tissue Release</a>, 60 min ₹2,800 or 90 min ₹3,500, with steam and shower.</li>
 <li><strong>Tired all over, not just sore:</strong> <a href="/swedish-massage-kakkanad/">Swedish Restore</a>.</li>
 </ul>
