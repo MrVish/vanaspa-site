@@ -85,7 +85,7 @@ const R = {
   menu: (to) => [
     { messaging_product: 'whatsapp', to, type: 'document',
       document: { link: CFG.brochureUrl, filename: 'VANA-Treatment-Menu.pdf', caption: 'The VĀNA treatment menu. Every price is the full price.' } },
-    text(to, `A few favourites:\n• Swedish Restore — 60 min ₹2,500 · 90 min ₹3,200\n• Deep Tissue Release — 60 min ₹2,800 · 90 min ₹3,500 (steam & shower included)\n• Couples Signature — 90 min ₹5,700 for two\n• Neck, Back & Shoulders — 30 min ₹1,500\n\nFull menu online: ${CFG.site}/#treatments\n\nWould you like to book? Send the treatment, day and time.`),
+    text(to, `A few favourites:\n• Swedish Restore — 60 min ₹2,500 · 90 min ₹3,200\n• Deep Tissue Release — 60 min ₹2,800 · 90 min ₹3,500 (steam & shower included)\n• Couples Signature — 90 min ₹6,500 for two\n• Neck, Back & Shoulders — 30 min ₹1,500\n\nFull menu online: ${CFG.site}/#treatments\n\nWould you like to book? Send the treatment, day and time.`),
   ],
   location: (to) => [
     { messaging_product: 'whatsapp', to, type: 'location',
@@ -94,7 +94,7 @@ const R = {
   ],
   hours: (to) => [text(to, `We're open every day:\nMonday – Thursday, 12 PM – 9 PM\nFriday – Sunday, 11 AM – 9:30 PM\n\nThe last session starts 90 minutes before closing.`)],
   website: (to) => [text(to, `Website: ${CFG.site}\nMenu & prices: ${CFG.site}/#treatments\nOffers & memberships: ${CFG.site}/offers/\nInstagram: ${CFG.instagram}`)],
-  couples: (to) => [text(to, `Our couples suite has its own private steam and shower — it's the one room we hold back, so evenings and weekends go first.\n\nThe Couples Signature (scrub, massage and a private 15-minute steam, side by side) is ₹5,700 for 90 min or ₹6,500 for 120 min, for both of you.\n\nMore: ${CFG.site}/couples-spa-kakkanad/\n\nSend two or three times that work and we'll hold the best one.`)],
+  couples: (to) => [text(to, `Our couples suite has its own private steam and shower — it's the one room we hold back, so evenings and weekends go first.\n\nThe Couples Signature (scrub, massage and a private 15-minute steam, side by side) is ₹6,500 for 90 minutes, for both of you.\n\nMore: ${CFG.site}/couples-spa-kakkanad/\n\nSend two or three times that work and we'll hold the best one.`)],
   offers: (to) => [text(to, (openingMonth
     ? `Opening Month offers, until 18 October — say the word when you book:\n• FOUNDING — first 100 guests: a year of priority evening slots, steam with every massage, and a monthly 60→90 upgrade\n• RETURN14 — come back within 14 days for a free Head & Scalp\n• BRING — bring a first-time friend: their steam is on us\n• AFTERNOON — weekdays 11 AM – 4 PM, free steam with any massage\n• EARLY — buy a prepaid tier and your first session goes 60→90\n\n`
     : '') + `Memberships from ₹2,000/month, prepaid tiers worth up to ₹71,500, and gift cards at face value.\n\nDetails: ${CFG.site}/offers/`)],
