@@ -408,7 +408,7 @@ def section(inner, cls="", sid="details"):
 
 
 HOW_IT_WORKS = """<ol class="steps">
-  <li><span class="n">01</span><div><b>You book on WhatsApp or by phone</b>Tell us the treatment, day and time. Ask for a female therapist if you'd prefer one.</div></li>
+  <li><span class="n">01</span><div><b>You book online, on WhatsApp or by phone</b>Tell us the treatment, day and time. Ask for a female therapist if you'd prefer one.</div></li>
   <li><span class="n">02</span><div><b>We ask three questions the day before</b>What hurts, what you're hoping for, what to avoid — on WhatsApp, two minutes of your time.</div></li>
   <li><span class="n">03</span><div><b>Arrive ten minutes early</b>Let the day settle before the session does. Your therapist is already briefed — no clipboard at the door.</div></li>
   <li><span class="n">04</span><div><b>Your session, in a private room</b>Every treatment room at VĀNA has its own private bath. Pressure is a conversation — say if it's too much or too little.</div></li>
@@ -421,7 +421,7 @@ PAGES = []
 PAGES.append(dict(
     slug="massage-kakkanad",
     title="Massage in Kakkanad | Full-Body Massage Prices — VĀNA Wellness Spa",
-    description="Full-body massage in Kakkanad, Kochi at VĀNA Wellness Spa, Athani — Swedish, aromatherapy, Balinese, deep tissue, sports and four-hands massage from ₹2,500, plus 30-minute express resets. Near Infopark, open every day.",
+    description="Full-body massage in Kakkanad, Kochi: Swedish, Balinese, deep tissue, sports and more from ₹2,500. Private rooms near Infopark, open every day.",
     crumb="Massage in Kakkanad",
     card_title="Massage in Kakkanad", card_text="Every massage on the menu, with prices and a guide to choosing.", card_price="From ₹2,500",
     eyebrow="Massage · Athani, Kakkanad",
@@ -469,7 +469,7 @@ PAGES.append(dict(
     faqs=[
         ("How much does a massage cost at VĀNA in Kakkanad?", "A 60-minute full-body massage is ₹2,500–3,000 depending on the style, and 90 minutes is ₹3,200–3,500. Express sessions start at ₹1,000 for 30 minutes of Head & Scalp. Prices shown are the full price."),
         ("Which massage is best for neck and shoulder pain from desk work?", "Deep Tissue Release if the tension is long-standing, or a 30/45-minute Neck, Back &amp; Shoulders session if you want a quick reset after work. See our note on <a href=\"/journal/massage-for-neck-and-shoulder-tension-desk-work/\">massage for desk tension</a>."),
-        ("Can I ask for a female therapist?", "Yes. Mention it when you book on WhatsApp or by phone and we'll arrange it."),
+        ("Can I ask for a female therapist?", "Yes. Tell us on WhatsApp or by phone when you book and we'll arrange it."),
         ("How late can I book a massage?", "We're open until 9 PM Monday to Thursday and 9:30 PM Friday to Sunday. The last session begins 90 minutes before closing."),
         ("Is there parking?", "Yes, parking is on site at E Tower, Athani, with lift access to both floors."),
     ],
@@ -480,7 +480,7 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="deep-tissue-massage-kakkanad",
     title="Deep Tissue Massage in Kakkanad — VĀNA Wellness Spa, near Infopark",
-    description="Deep tissue massage in Kakkanad, Kochi: VĀNA's Deep Tissue Release — slow, firm work into chronic knots for desk shoulders and stubborn backs. 60 min ₹2,800, 90 min ₹3,500, with a complimentary steam & shower. Athani, near Infopark.",
+    description="Deep tissue massage in Kakkanad for desk shoulders and stubborn backs. 60 min ₹2,800, 90 min ₹3,500, steam & shower included. Near Infopark, Kochi.",
     crumb="Deep tissue massage", crumbs=[("Massage", SITE + "/massage-kakkanad/")],
     card_title="Deep tissue massage", card_text="Slow, firm work into chronic knots. Steam &amp; shower included.", card_price=price_range("deep"),
     eyebrow="Deep Tissue Release · Deep tissue massage",
@@ -537,7 +537,7 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="swedish-massage-kakkanad",
     title="Swedish Massage in Kakkanad — VĀNA Wellness Spa, Athani",
-    description="Swedish massage in Kakkanad, Kochi: VĀNA's Swedish Restore — long, warm strokes for full-body relaxation. 60 min ₹2,500, 90 min ₹3,200. Also Aromatherapy Calm. Private rooms, near Infopark, open every day.",
+    description="Swedish massage in Kakkanad, Kochi: long, warm strokes for full-body relaxation. 60 min ₹2,500, 90 min ₹3,200. Private rooms near Infopark.",
     crumb="Swedish massage", crumbs=[("Massage", SITE + "/massage-kakkanad/")],
     card_title="Swedish massage", card_text="Long, warm strokes. The classic first massage.", card_price=price_range("swedish"),
     eyebrow="Swedish Restore · Swedish massage",
@@ -579,7 +579,7 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="balinese-massage-kakkanad",
     title="Balinese Massage in Kakkanad — VĀNA Wellness Spa, near Infopark",
-    description="Balinese massage in Kakkanad, Kochi: VĀNA's Balinese Harmony combines acupressure with firm, flowing rhythm. 60 min ₹2,700, 90 min ₹3,500. Private rooms in Athani, near Infopark, open every day.",
+    description="Balinese massage in Kakkanad, Kochi: acupressure with firm, flowing rhythm. 60 min ₹2,700, 90 min ₹3,500. Private rooms near Infopark.",
     crumb="Balinese massage", crumbs=[("Massage", SITE + "/massage-kakkanad/")],
     card_title="Balinese massage", card_text="Acupressure and firm, flowing rhythm.", card_price=price_range("balinese"),
     eyebrow="Balinese Harmony · Balinese massage",
@@ -618,7 +618,7 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="sports-massage-kakkanad",
     title="Sports Massage in Kakkanad — VĀNA Wellness Spa, near Infopark",
-    description="Sports massage in Kakkanad, Kochi: VĀNA's Sports Recovery for runners, gym regulars and weekend athletes — warm-up, release, recover. 60 min ₹3,000, 90 min ₹3,500, with complimentary steam & shower.",
+    description="Sports massage in Kakkanad, Kochi for runners and gym regulars. 60 min ₹3,000, 90 min ₹3,500, steam & shower included. Near Infopark.",
     crumb="Sports massage", crumbs=[("Massage", SITE + "/massage-kakkanad/")],
     card_title="Sports massage", card_text="For runners, gym regulars and weekend athletes.", card_price=price_range("sports"),
     eyebrow="Sports Recovery · Sports massage",
@@ -657,7 +657,7 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="couples-spa-kakkanad",
     title="Couples Spa & Couples Massage in Kakkanad — VĀNA Wellness Spa",
-    description="Couples massage in Kakkanad, Kochi: VĀNA's private couples suite with its own steam and shower. Couples Signature — scrub, massage and steam side by side — 90 min ₹6,500 for two. Near Infopark, open every day.",
+    description="Couples massage in Kakkanad, Kochi: a private suite with its own steam and shower. Scrub, massage and steam, 90 min, ₹6,500 for two.",
     crumb="Couples spa",
     card_title="Couples spa", card_text="A private suite with its own steam and shower.", card_price="₹6,500 for two · 90 min",
     eyebrow="The Couples Suite · Kakkanad",
@@ -703,7 +703,7 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="facials-body-care",
     title="Facials, Body Scrub & Body Wrap in Kakkanad — VĀNA Wellness Spa",
-    description="Facials, body scrubs, body wraps and de-tan in Kakkanad, Kochi at VĀNA Wellness Spa. Deep Cleanse, Hydrating and Signature facials from ₹2,300; Forest Scrub and Cocoon Wrap ₹2,200; Scrub & Cocoon ₹3,300.",
+    description="Facials from ₹2,300, body scrubs and wraps from ₹2,200, and de-tan in Kakkanad, Kochi. Private rooms at VĀNA Wellness Spa, near Infopark.",
     crumb="Facials, scrubs &amp; wraps",
     card_title="Facials, scrubs &amp; wraps", card_text="Three facials, a forest scrub, a cocoon wrap and de-tan.", card_price="From ₹1,200",
     eyebrow="Skin &amp; Body · Kakkanad",
@@ -739,7 +739,7 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="manicure-pedicure-kakkanad",
     title="Manicure & Pedicure in Kakkanad — VĀNA Wellness Spa, Athani",
-    description="Manicure and pedicure in Kakkanad, Kochi at VĀNA Wellness Spa. Classic Pedicure ₹1,600, Classic Manicure ₹1,400, Luxury options, and Manicure & Pedicure together (90 min) ₹2,800. Near Infopark, open every day.",
+    description="Manicure and pedicure in Kakkanad, Kochi: Classic Manicure ₹1,400, Classic Pedicure ₹1,600, or both in 90 minutes for ₹2,800. Near Infopark.",
     crumb="Manicure &amp; pedicure",
     card_title="Manicure &amp; pedicure", card_text="Classic and luxury, or both in 90 minutes.", card_price="From ₹1,400",
     eyebrow="Hands &amp; Feet · Kakkanad",
@@ -767,7 +767,7 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="spa-near-infopark",
     title="Spa near Infopark, Kochi — Evening Massage in Kakkanad | VĀNA",
-    description="A wellness spa a few minutes from Infopark and SmartCity, Kochi. VĀNA in Athani, Kakkanad is open every day until 9–9:30 PM, with 30-minute express resets from ₹1,000, full massages from ₹2,500 and parking on site.",
+    description="A wellness spa minutes from Infopark and SmartCity, Kochi. 30-minute resets from ₹1,000, massages from ₹2,500. Open daily until 9–9:30 PM.",
     crumb="Spa near Infopark",
     card_title="Spa near Infopark", card_text="After-work massage, open until 9:30 PM.", card_price="From ₹1,000",
     eyebrow="After work · Near Infopark &amp; SmartCity",
@@ -806,7 +806,7 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="offers",
     title="Spa Offers, Memberships & Gift Cards — VĀNA Wellness Spa, Kakkanad",
-    description="Massage combos, spa memberships, prepaid packs and gift cards at VĀNA Wellness Spa, Kakkanad: monthly massage memberships from ₹2,000, prepaid tiers with up to 43% extra value, treatment packs and gift cards at face value.",
+    description="Massage combos from ₹4,200, memberships from ₹2,000 a month, prepaid tiers and gift cards at VĀNA Wellness Spa, Kakkanad, Kochi.",
     crumb="Offers &amp; memberships",
     card_title="Offers &amp; memberships", card_text="Memberships, prepaid packs and gift cards.", card_price="From ₹2,000 / month",
     eyebrow="Offers · Memberships · Gift cards",
@@ -858,7 +858,7 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="aromatherapy-massage-kakkanad",
     title="Aromatherapy Massage in Kakkanad — VĀNA Wellness Spa, near Infopark",
-    description="Aromatherapy massage in Kakkanad, Kochi: VĀNA's Aromatherapy Calm — essential oils and slow, gentle strokes for stress and poor sleep. 60 min ₹2,600, 90 min ₹3,200. Private rooms in Athani, near Infopark, open every day.",
+    description="Aromatherapy massage in Kakkanad, Kochi: essential oils and slow, gentle strokes. 60 min ₹2,600, 90 min ₹3,200. Private rooms near Infopark.",
     crumb="Aromatherapy massage", crumbs=[("Massage", SITE + "/massage-kakkanad/")],
     card_title="Aromatherapy massage", card_text="Essential oils, slow and gentle. The softest landing.", card_price=price_range("aroma"),
     eyebrow="Aromatherapy Calm · Aromatherapy massage",
@@ -890,7 +890,7 @@ PAGES.append(dict(
         ("How much is an aromatherapy massage at VĀNA?", "₹2,600 for 60 minutes and ₹3,200 for 90 minutes. Every price is the full price."),
         ("Aromatherapy or Swedish massage?", "Both are full-body and relaxing. Aromatherapy Calm is slower and gentler, with essential oils; Swedish Restore is a little firmer and more active."),
         ("Is aromatherapy massage good for sleep?", "It's designed to calm rather than to work deep into the muscles, which is why it suits an evening session."),
-        ("Can I ask for a female therapist?", "Yes. Mention it when you book on WhatsApp or by phone and we'll arrange it."),
+        ("Can I ask for a female therapist?", "Yes. Tell us on WhatsApp or by phone when you book and we'll arrange it."),
     ],
     related=["swedish-massage-kakkanad", "balinese-massage-kakkanad", "couples-spa-kakkanad"],
     book_msg="Hi, I'd like to book an Aromatherapy massage at VĀNA.",
@@ -899,7 +899,7 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="four-hands-massage-kakkanad",
     title="Four Hands Massage in Kakkanad — VĀNA Wellness Spa, near Infopark",
-    description="Four hands massage in Kakkanad, Kochi: two therapists working in one synchronised rhythm at VĀNA Wellness Spa, Athani. 60 min ₹4,800, 90 min ₹5,800. Private rooms near Infopark, open every day.",
+    description="Four hands massage in Kakkanad, Kochi: two therapists, one synchronised rhythm. 60 min ₹4,800, 90 min ₹5,800. Private rooms near Infopark.",
     crumb="Four hands massage", crumbs=[("Massage", SITE + "/massage-kakkanad/")],
     card_title="Four hands massage", card_text="Two therapists, one synchronised rhythm.", card_price=price_range("fourhands"),
     eyebrow="Four Hands · Four hands massage",
@@ -939,7 +939,7 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="foot-reflexology-kakkanad",
     title="Foot Reflexology & Foot Massage in Kakkanad — VĀNA Wellness Spa",
-    description="Foot reflexology and foot massage in Kakkanad, Kochi: VĀNA's Reflexology & Foot Restore — pressure-point work for tired feet and lower legs. 40 min ₹1,400. Near Infopark, open every evening.",
+    description="Foot reflexology in Kakkanad, Kochi: pressure-point work for tired feet and lower legs. 40 min, ₹1,400. Near Infopark, open every day.",
     crumb="Foot reflexology", crumbs=[("Massage", SITE + "/massage-kakkanad/")],
     card_title="Foot reflexology", card_text="A quiet reset for tired feet.", card_price="₹1,400 · 40 min",
     eyebrow="Reflexology &amp; Foot Restore · Foot reflexology",
@@ -977,7 +977,7 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="head-neck-shoulder-massage-kakkanad",
     title="Head, Neck & Shoulder Massage in Kakkanad — VĀNA, near Infopark",
-    description="Head massage and neck, back & shoulder massage in Kakkanad, Kochi, a few minutes from Infopark. 30-minute express sessions from ₹1,000. VĀNA Wellness Spa, Athani, open every evening.",
+    description="Head, neck, back and shoulder massage in Kakkanad, minutes from Infopark, Kochi. 30-minute express sessions from ₹1,000. Open every day.",
     crumb="Head, neck &amp; shoulder massage", crumbs=[("Massage", SITE + "/massage-kakkanad/")],
     card_title="Head, neck &amp; shoulders", card_text="Express resets for screen-and-commute tension.", card_price="From " + inr(1000),
     eyebrow="Express · Head, neck &amp; shoulders",
@@ -1012,7 +1012,7 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="spa-prices-kakkanad",
     title="Spa Prices in Kakkanad, Kochi — Full VĀNA Price List",
-    description="The full price list for VĀNA Wellness Spa, Kakkanad: massages from ₹2,500, express sessions from ₹1,000, Couples Signature ₹6,500 for two, facials from ₹2,300, manicure and pedicure from ₹1,400, and combos. Every price is the full price.",
+    description="VĀNA Wellness Spa price list, Kakkanad: massages from ₹2,500, express from ₹1,000, couples ₹6,500 for two, facials from ₹2,300.",
     crumb="Price list",
     card_title="Full price list", card_text="Every treatment and combo, with full prices.", card_price="From ₹1,000",
     eyebrow="Prices · Every treatment",
@@ -1064,7 +1064,7 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="journal/swedish-vs-deep-tissue-massage",
     title="Swedish vs Deep Tissue Massage: Which Should You Choose? | VĀNA Kakkanad",
-    description="Swedish or deep tissue massage? How they differ in pressure, pace and purpose, who each suits, and how to choose — from VĀNA Wellness Spa in Kakkanad, Kochi.",
+    description="Swedish or deep tissue massage? How they differ in pressure, pace and purpose, who each one suits, and how to choose between them.",
     crumb="Swedish vs deep tissue", crumbs=[("Journal", SITE + "/journal/")],
     card_title="Swedish vs deep tissue massage", card_text="Which should you choose? Pressure, pace and purpose compared.", card_price="Read the guide",
     eyebrow="Journal · Choosing a massage",
@@ -1121,7 +1121,7 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="journal/massage-for-neck-and-shoulder-tension-desk-work",
     title="Massage for Neck & Shoulder Tension from Desk Work | VĀNA, near Infopark",
-    description="Why desk work tightens your neck, shoulders and upper back, which massage helps, how often to come, and three small habits between sessions — from VĀNA Wellness Spa, a few minutes from Infopark, Kochi.",
+    description="Why desk work tightens your neck, shoulders and upper back, which massage helps, how often to come, and three small habits between sessions.",
     crumb="Desk tension", crumbs=[("Journal", SITE + "/journal/")],
     card_title="Massage for desk tension", card_text="Neck, shoulders and upper back — what helps and how often.", card_price="Read the guide",
     eyebrow="Journal · Desk shoulders",

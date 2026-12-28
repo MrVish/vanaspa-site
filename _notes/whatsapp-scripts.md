@@ -34,7 +34,7 @@ Google review link (already filled in below): https://g.page/r/CfdIXf59w68UEBM/r
 > Most popular:
 > • Swedish Restore — 60 min ₹2,500 · 90 min ₹3,200
 > • Deep Tissue Release — 60 min ₹2,800 · 90 min ₹3,500 (steam & shower included)
-> • Couples Signature — 90 min ₹5,700 · 120 min ₹6,500 for two
+> • Couples Signature — 90 min ₹6,500 for two
 > • Neck, Back & Shoulders — 30 min ₹1,500 · 45 min ₹1,800
 >
 > Every price is the full price. Which day and time suits you?
@@ -47,7 +47,7 @@ Google review link (already filled in below): https://g.page/r/CfdIXf59w68UEBM/r
 *Then suggest:* switching off or first massage → **Swedish** (link vanaspa.com/swedish-massage-kakkanad/);
 knots and desk tension → **Deep Tissue** (vanaspa.com/deep-tissue-massage-kakkanad/); training →
 **Sports** (vanaspa.com/sports-massage-kakkanad/); two people → **Couples**
-(vanaspa.com/couples-spa-kakkanad/); short on time → **Neck, Back & Shoulders** or **Desk Rescue**.
+(vanaspa.com/couples-spa-kakkanad/); short on time → **Neck, Back & Shoulders** or **Back & Head**.
 
 ### `/location` — Directions
 > We're at E Tower, 1st & 2nd Floor, Kollamkudimugal Road, Athani, Kakkanad — a few minutes from Infopark.
@@ -66,8 +66,8 @@ knots and desk tension → **Deep Tissue** (vanaspa.com/deep-tissue-massage-kakk
 ### `/couples` — Couples suite
 > Our couples suite has its own private steam and shower — it's the one room we hold back, so evenings and
 > weekends go first.
-> The Couples Signature (scrub, massage and a private 15-minute steam, side by side) is ₹5,700 for 90 min or
-> ₹6,500 for 120 min, for both of you.
+> The Couples Signature (scrub, massage and a private 15-minute steam, side by side) is ₹6,500 for
+> 90 minutes, for both of you.
 > Send two or three times that work and we'll hold the best one. Is it a special occasion?
 
 ### `/offers` — Opening Month (until 18 October)

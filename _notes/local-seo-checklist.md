@@ -42,9 +42,9 @@ the website:
 | Deep Tissue Massage (Deep Tissue Release) | ₹2,800 – 3,500 |
 | Sports Massage (Sports Recovery) | ₹3,000 – 3,500 |
 | Four Hands Massage | ₹4,800 – 5,800 |
-| Couples Massage (Couples Signature) | ₹5,700 – 6,500 |
+| Couples Massage (Couples Signature) | ₹6,500 |
 | Signature Scrub, Massage & Steam | ₹3,800 |
-| Foot Reflexology | ₹700 – 1,400 |
+| Foot Reflexology | ₹1,400 |
 | Head & Scalp Massage | ₹1,000 |
 | Neck, Back & Shoulder Massage | ₹1,500 – 1,800 |
 | Steam & Shower | ₹500 |

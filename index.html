@@ -31,7 +31,7 @@
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-<meta name="description" content="Boutique day spa in Athani, Kakkanad, a few minutes from Infopark, Kochi. Swedish, Balinese, deep tissue and sports massage, a private couples suite, facials and body care. Open every day into the evening.">
+<meta name="description" content="Massage and day spa in Athani, Kakkanad, near Infopark, Kochi. Massage from ₹2,500, private couples suite, facials and body care. Open every day.">
 <meta name="author" content="VĀNA Wellness Spa">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#23311E">
@@ -44,7 +44,7 @@
 <meta property="og:url"          content="https://vanaspa.com/">
 <meta property="og:site_name"    content="VĀNA Wellness Spa">
 <meta property="og:title"        content="VĀNA Wellness Spa Kakkanad | Massage &amp; Spa near Infopark, Kochi">
-<meta property="og:description"  content="A boutique wellness spa at E Tower, Athani, Kakkanad — now open every day. Your therapist is briefed before you arrive. Massage from ₹2,500, a private couples suite, facials and body treatments.">
+<meta property="og:description"  content="A boutique wellness spa at E Tower, Athani, Kakkanad — open every day. Your therapist is briefed before you arrive. Massage from ₹2,500, a private couples suite, facials and body treatments.">
 <meta property="og:image"        content="https://vanaspa.com/assets/og-image.jpg">
 <meta property="og:image:width"  content="1200">
 <meta property="og:image:height" content="630">
@@ -55,7 +55,7 @@
 <meta name="twitter:card"        content="summary_large_image">
 <meta name="twitter:url"         content="https://vanaspa.com/">
 <meta name="twitter:title"       content="VĀNA Wellness Spa Kakkanad | Massage &amp; Spa near Infopark">
-<meta name="twitter:description" content="A boutique wellness spa near Infopark, Kochi — now open every day. Massage, couples suite, facials and body treatments.">
+<meta name="twitter:description" content="A boutique wellness spa near Infopark, Kochi — open every day. Massage, couples suite, facials and body treatments.">
 <meta name="twitter:image"       content="https://vanaspa.com/assets/og-image.jpg">
 <meta name="twitter:image:alt"   content="The reception at VĀNA Wellness Spa, Kakkanad">
 
@@ -547,7 +547,7 @@
      "name": "How do I book a massage at VĀNA?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Message us on WhatsApp or call +91 81296 62890 with the treatment, day and time. The day before, we send three short questions so your therapist is ready when you arrive."
+      "text": "Book online at vanaspa.com and pick a free slot, or message us on WhatsApp or call +91 81296 62890 with the treatment, day and time. The day before, we send three short questions so your therapist is ready when you arrive."
      }
     },
     {
@@ -999,9 +999,8 @@ body.menu-open{overflow:hidden}
 .book-list b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:20px;color:var(--gold)}
 .book-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 /* ── Booking form ───────────────────────── */
-.book-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto 1fr;grid-template-areas:"intro form" "after form";column-gap:72px;align-items:start}
-.book-after{margin-top:28px}
-.book-intro{grid-area:intro;min-width:0}.bk{grid-area:form;min-width:0}.book-after{grid-area:after;min-width:0}
+.book-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"intro after" "form form";column-gap:72px;row-gap:44px;align-items:start}
+.book-intro{grid-area:intro;min-width:0}.book-after{grid-area:after;min-width:0}
 @media(max-width:880px){.book-split{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "form" "after";row-gap:36px}}
 .bk{background:var(--cream);border:1px solid var(--hair-gold);border-radius:4px;padding:30px 30px 26px;box-shadow:var(--shadow)}
 .bk-step{border:0;margin:0 0 24px;padding:0;min-width:0}
@@ -1043,7 +1042,15 @@ body.menu-open{overflow:hidden}
 /* ── Online booking panel (Dingg / Zodule in a frame) ── */
 .book-online{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin-top:26px}
 .book-online span{font-size:13px;letter-spacing:.06em;color:var(--faint)}
-.bk-head{font-family:var(--serif);font-style:italic;font-size:21px;color:var(--ink);margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid var(--hair)}
+.bk-wa{grid-area:form;min-width:0;border:1px solid var(--hair-gold);border-radius:4px;background:var(--cream)}
+.bk-wa summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;cursor:pointer;list-style:none;font-family:var(--serif);font-style:italic;font-size:20px;color:var(--ink)}
+.bk-wa summary::-webkit-details-marker{display:none}
+.bk-wa summary i,.tx-group button i{font-family:var(--sans);font-style:normal;font-weight:300;font-size:22px;line-height:1;color:var(--gold);transition:transform .3s var(--ease)}
+.bk-wa[open] summary i,.tx-group button[aria-expanded="true"] i{transform:rotate(45deg)}
+.bk-wa .bk{border:0;border-top:1px solid var(--hair);border-radius:0;box-shadow:none;max-width:640px;margin:0 auto}
+/* phone menu: groups fold; headings become buttons (added by script, so everything shows without it) */
+.tx-group button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:48px;cursor:pointer}
+.tx-group button:focus-visible,.bk-wa summary:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
 .fa-book{display:none}
 body.bko-open{overflow:hidden}
 .bko{position:fixed;inset:0;z-index:80;display:flex;justify-content:center;align-items:stretch;padding:24px;background:rgba(20,28,17,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
@@ -1123,6 +1130,19 @@ body.bko-open{overflow:hidden}
   .float-actions .fa-book,.float-actions .fa-call{display:inline-flex}
   .float-actions .fa-call{background:var(--forest-2);border-left:1px solid rgba(251,247,239,.12);border-right:1px solid rgba(251,247,239,.12)}
   .fa-long{display:none}
+  .sect{padding-top:64px;padding-bottom:64px}
+  .tx-group.fold{padding:0 6px;border-bottom:1px solid var(--hair);font-size:13px;scroll-margin-top:70px}
+  .tx-group.fold button{padding:14px 0}
+  .tx-row[hidden]{display:none}
+  .way-grid{margin-top:36px}.way-card{padding:26px 24px}.way-num{margin-bottom:10px}
+  .way-foot,.brand-band{display:none}
+  .tx-links{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin-left:-22px;margin-right:-22px;padding:4px 22px 10px;scrollbar-width:none}
+  .tx-links::-webkit-scrollbar{display:none}
+  .tx-links a{flex:none;white-space:nowrap}
+  .who-grid{margin-top:32px}
+  .who-card,.who-card:first-child,.who-card:last-child{padding:22px 4px 22px 44px !important;position:relative}
+  .who-mark{position:absolute;left:4px;top:24px;margin:0}
+  .who-card h3{margin-bottom:6px}
   .float-actions .fa-pill,.float-actions .fa-wa{gap:8px}
   .float-actions .fa-pill svg{width:17px;height:17px}
   .book-online .btn{flex:1 1 100%;justify-content:center}
@@ -1185,7 +1205,7 @@ body.bko-open{overflow:hidden}
   <div class="hero-inner">
     <p class="hero-eyebrow">
       <span class="badge-dot" aria-hidden="true"></span>
-      Now open · Athani, Kakkanad
+      Open every day · Athani, Kakkanad
     </p>
     <h1><span class="h1-brand">VĀNA</span><span class="h1-line">Wellness Spa &amp; Massage in Kakkanad, Kochi</span></h1>
     <p class="hero-lede">
@@ -1204,90 +1224,11 @@ body.bko-open{overflow:hidden}
 
 <!-- ── Strip ──────────────────────────────── -->
 <div class="strip" role="presentation">
-  <div class="strip-item"><div class="strip-big">Now open</div><div class="strip-small">Every day of the week</div></div>
+  <div class="strip-item"><div class="strip-big">Every day</div><div class="strip-small">12 PM Mon – Thu · 11 AM Fri – Sun</div></div>
   <div class="strip-item"><div class="strip-big">Open late</div><div class="strip-small">9 PM Mon – Thu · 9:30 PM Fri – Sun</div></div>
   <div class="strip-item"><div class="strip-big">From ₹2,500</div><div class="strip-small">60-min massage · full price</div></div>
   <div class="strip-item"><div class="strip-big">Minutes away</div><div class="strip-small">From Infopark · Parking on site</div></div>
 </div>
-
-<!-- ── Story ──────────────────────────────── -->
-<section class="story" id="story">
-  <div class="sect">
-    <div class="story-grid">
-      <div class="story-copy reveal">
-        <p class="eyebrow">Our Name</p>
-        <h2 class="title" style="margin-top:16px">Vāna means forest</h2>
-        <p class="lead">In Sanskrit and in Malayalam, <em>vāna</em> is the forest — and a Kerala forest at last light is exactly what we built this place to feel like. Deep greens. Warm amber. Air that asks nothing of you.</p>
-        <p>We are not a hotel spa, and we are not a clinic. Think of us the way you think of a favourite restaurant: a small place that does one beautiful thing properly, every single time. Here, that one thing is an hour that belongs entirely to you.</p>
-      </div>
-      <figure class="story-figure reveal">
-        <img src="/assets/img/brand-wall.jpg" alt="The VĀNA Wellness Spa name etched on a sunlit plaster wall beside olive branches" loading="lazy">
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ── The VĀNA Way ───────────────────────── -->
-<section class="way-band" id="way">
-  <div class="sect">
-    <div class="reveal t-center">
-      <span class="eyebrow center">The VĀNA Way</span>
-      <h2 class="title" style="margin-top:18px">Your session begins<br>before you walk in</h2>
-      <p class="sub">Three quiet courtesies that change everything — and that no other spa in Kakkanad offers. All three, every appointment.</p>
-    </div>
-    <div class="way-grid reveal">
-      <article class="way-card">
-        <div class="way-num" aria-hidden="true">01</div>
-        <h3>We ask before you arrive</h3>
-        <p>Three questions on WhatsApp the day before — how firm, where to focus, what to avoid. Two minutes of your time, so the hour is entirely yours.</p>
-      </article>
-      <article class="way-card">
-        <div class="way-num" aria-hidden="true">02</div>
-        <h3>Your therapist already knows</h3>
-        <p>You walk in, and the session simply begins. No clipboard at reception, no questions at the table — your preferences arrived before you did.</p>
-      </article>
-      <article class="way-card">
-        <div class="way-num" aria-hidden="true">03</div>
-        <h3>We follow up the same evening</h3>
-        <p>A short personal note after you leave: what was worked, what to stretch, what to carry into the week. Care that doesn't end at the door.</p>
-      </article>
-    </div>
-    <p class="way-foot reveal">Quiet, precise, personal — the way it should have always worked.</p>
-  </div>
-</section>
-
-<!-- ── Who it's for ───────────────────────── -->
-<section class="who-band" id="who">
-  <div class="sect">
-    <div class="reveal t-center">
-      <span class="eyebrow center">Who It's For</span>
-      <h2 class="title" style="margin-top:18px">Built with a few<br>people in mind</h2>
-      <p class="sub">Not everyone, and that's the point. VĀNA was shaped around the people Kakkanad keeps underserving.</p>
-    </div>
-    <div class="who-grid reveal">
-      <article class="who-card">
-        <div class="who-mark"><svg viewBox="0 0 32 32" fill="none" stroke="#A24A22" stroke-width="1.4"><path d="M16 4l8 5v7c0 6-4 9-8 11-4-2-8-5-8-11V9l8-5z" stroke-linejoin="round"/><path d="M12 16l3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h3>Solo, and safe</h3>
-        <p>Women who want a serious massage without a second thought. Certified therapists, documented protocols, CCTV in common areas — never the rooms — and a female therapist whenever you ask.</p>
-      </article>
-      <article class="who-card">
-        <div class="who-mark"><svg viewBox="0 0 32 32" fill="none" stroke="#A24A22" stroke-width="1.4"><rect x="6" y="7" width="20" height="13" rx="1.5"/><path d="M3 24h26M11 20v4M21 20v4" stroke-linecap="round"/></svg></div>
-        <h3>Desk-bound &amp; aching</h3>
-        <p>The Infopark shoulders, the laptop neck, the lower back that never quite lets go. <a href="/deep-tissue-massage-kakkanad/" style="color:var(--terra)">Deep, deliberate work</a> that actually reaches the knot you've been carrying for months.</p>
-      </article>
-      <article class="who-card">
-        <div class="who-mark"><svg viewBox="0 0 32 32" fill="none" stroke="#A24A22" stroke-width="1.4"><path d="M16 26s-9-5.5-9-12a5 5 0 019-3 5 5 0 019 3c0 6.5-9 12-9 12z" stroke-linejoin="round"/></svg></div>
-        <h3>The two of you</h3>
-        <p>A dedicated couples suite for side-by-side hours — an anniversary, or just a Tuesday that earned it. Its own steam and shower, and <a href="/couples-spa-kakkanad/" style="color:var(--terra)">the best room in the house</a>.</p>
-      </article>
-      <article class="who-card">
-        <div class="who-mark"><svg viewBox="0 0 32 32" fill="none" stroke="#A24A22" stroke-width="1.4"><circle cx="16" cy="16" r="11"/><path d="M16 9v7l5 3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h3>On your way home</h3>
-        <p>Minutes from <a href="/spa-near-infopark/" style="color:var(--terra)">Infopark</a>, SmartCity and CUSAT, open into the evening seven days a week. The detour that isn't really a detour at all.</p>
-      </article>
-    </div>
-  </div>
-</section>
 
 <!-- ── Treatments ─────────────────────────── -->
 <section class="tx-band" id="treatments">
@@ -1418,6 +1359,85 @@ body.bko-open{overflow:hidden}
   </div>
 </section>
 
+<!-- ── The VĀNA Way ───────────────────────── -->
+<section class="way-band" id="way">
+  <div class="sect">
+    <div class="reveal t-center">
+      <span class="eyebrow center">The VĀNA Way</span>
+      <h2 class="title" style="margin-top:18px">Your session begins<br>before you walk in</h2>
+      <p class="sub">Three quiet courtesies that change everything. All three, every appointment.</p>
+    </div>
+    <div class="way-grid reveal">
+      <article class="way-card">
+        <div class="way-num" aria-hidden="true">01</div>
+        <h3>We ask before you arrive</h3>
+        <p>Three questions on WhatsApp the day before — how firm, where to focus, what to avoid. Two minutes of your time, so the hour is entirely yours.</p>
+      </article>
+      <article class="way-card">
+        <div class="way-num" aria-hidden="true">02</div>
+        <h3>Your therapist already knows</h3>
+        <p>You walk in, and the session simply begins. No clipboard at reception, no questions at the table — your preferences arrived before you did.</p>
+      </article>
+      <article class="way-card">
+        <div class="way-num" aria-hidden="true">03</div>
+        <h3>We follow up the same evening</h3>
+        <p>A short personal note after you leave: what was worked, what to stretch, what to carry into the week. Care that doesn't end at the door.</p>
+      </article>
+    </div>
+    <p class="way-foot reveal">Quiet, precise, personal — the way it should have always worked.</p>
+  </div>
+</section>
+
+<!-- ── Who it's for ───────────────────────── -->
+<section class="who-band" id="who">
+  <div class="sect">
+    <div class="reveal t-center">
+      <span class="eyebrow center">Who It's For</span>
+      <h2 class="title" style="margin-top:18px">Built with a few<br>people in mind</h2>
+      <p class="sub">Not everyone, and that's the point. VĀNA was shaped around the people Kakkanad keeps underserving.</p>
+    </div>
+    <div class="who-grid reveal">
+      <article class="who-card">
+        <div class="who-mark"><svg viewBox="0 0 32 32" fill="none" stroke="#A24A22" stroke-width="1.4"><path d="M16 4l8 5v7c0 6-4 9-8 11-4-2-8-5-8-11V9l8-5z" stroke-linejoin="round"/><path d="M12 16l3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Solo, and safe</h3>
+        <p>Women who want a serious massage without a second thought. Certified therapists, documented protocols, CCTV in common areas — never the rooms — and a female therapist whenever you ask.</p>
+      </article>
+      <article class="who-card">
+        <div class="who-mark"><svg viewBox="0 0 32 32" fill="none" stroke="#A24A22" stroke-width="1.4"><rect x="6" y="7" width="20" height="13" rx="1.5"/><path d="M3 24h26M11 20v4M21 20v4" stroke-linecap="round"/></svg></div>
+        <h3>Desk-bound &amp; aching</h3>
+        <p>The Infopark shoulders, the laptop neck, the lower back that never quite lets go. <a href="/deep-tissue-massage-kakkanad/" style="color:var(--terra)">Deep, deliberate work</a> that actually reaches the knot you've been carrying for months.</p>
+      </article>
+      <article class="who-card">
+        <div class="who-mark"><svg viewBox="0 0 32 32" fill="none" stroke="#A24A22" stroke-width="1.4"><path d="M16 26s-9-5.5-9-12a5 5 0 019-3 5 5 0 019 3c0 6.5-9 12-9 12z" stroke-linejoin="round"/></svg></div>
+        <h3>The two of you</h3>
+        <p>A dedicated couples suite for side-by-side hours — an anniversary, or just a Tuesday that earned it. Its own steam and shower, and <a href="/couples-spa-kakkanad/" style="color:var(--terra)">the best room in the house</a>.</p>
+      </article>
+      <article class="who-card">
+        <div class="who-mark"><svg viewBox="0 0 32 32" fill="none" stroke="#A24A22" stroke-width="1.4"><circle cx="16" cy="16" r="11"/><path d="M16 9v7l5 3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>On your way home</h3>
+        <p>Minutes from <a href="/spa-near-infopark/" style="color:var(--terra)">Infopark</a>, SmartCity and CUSAT, open into the evening seven days a week. The detour that isn't really a detour at all.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ── Story ──────────────────────────────── -->
+<section class="story" id="story">
+  <div class="sect">
+    <div class="story-grid">
+      <div class="story-copy reveal">
+        <p class="eyebrow">Our Name</p>
+        <h2 class="title" style="margin-top:16px">Vāna means forest</h2>
+        <p class="lead">In Sanskrit and in Malayalam, <em>vāna</em> is the forest — and a Kerala forest at last light is exactly what we built this place to feel like. Deep greens. Warm amber. Air that asks nothing of you.</p>
+        <p>We are not a hotel spa, and we are not a clinic. Think of us the way you think of a favourite restaurant: a small place that does one beautiful thing properly, every single time. Here, that one thing is an hour that belongs entirely to you.</p>
+      </div>
+      <figure class="story-figure reveal">
+        <img src="/assets/img/brand-wall.jpg" alt="The VĀNA Wellness Spa name etched on a sunlit plaster wall beside olive branches" loading="lazy">
+      </figure>
+    </div>
+  </div>
+</section>
+
 <!-- ── Gift ───────────────────────────────── -->
 <section class="gift-band" id="gift">
   <div class="sect t-center reveal">
@@ -1507,7 +1527,7 @@ body.bko-open{overflow:hidden}
     </div>
     <div class="faq-item">
       <button class="faq-q" aria-expanded="false"><span>How do I book a massage at VĀNA?</span><span class="chev" aria-hidden="true">+</span></button>
-      <div class="faq-a"><p>Message us on WhatsApp or call +91 81296 62890 with the treatment, day and time. The day before, we send three short questions so your therapist is ready when you arrive.</p></div>
+      <div class="faq-a"><p><a href="https://vana-wellness-spa-kollamkudimugal-rd-athani-kakkanad.book.zodule.ai/" target="_blank" rel="noopener" data-book style="color:var(--terra)">Book online</a> and pick a free slot, or message us on WhatsApp or call +91 81296 62890 with the treatment, day and time. The day before, we send three short questions so your therapist is ready when you arrive.</p></div>
     </div>
     <div class="faq-item">
       <button class="faq-q" aria-expanded="false"><span>Can I ask for a female therapist?</span><span class="chev" aria-hidden="true">+</span></button>
@@ -1571,12 +1591,13 @@ body.bko-open{overflow:hidden}
     <div class="book-intro reveal">
       <p class="eyebrow">Book</p>
       <h2 class="title" style="margin-top:14px">Your hour, reserved</h2>
-      <p class="sub" style="margin-left:0">Book online to see which slots are free and book one in a minute. Rather message us? Choose a treatment, day and time below and your request opens in WhatsApp, ready to send. Evenings fill first; the couples suite is the one room we hold back.</p>
+      <p class="sub" style="margin-left:0">Book online to see which slots are free and pick one. Evenings fill first; the couples suite is the one room we hold back.</p>
       <div class="book-online"><a class="btn btn-primary" href="https://vana-wellness-spa-kollamkudimugal-rd-athani-kakkanad.book.zodule.ai/" target="_blank" rel="noopener" data-book>Book online</a><span>See live availability and pick your slot</span></div>
     </div>
 
-    <form class="bk reveal" id="bookForm" novalidate>
-      <p class="bk-head">Or request a slot on WhatsApp</p>
+    <details class="bk-wa reveal" id="bookWa">
+    <summary><span>Prefer WhatsApp? Request a slot</span><i aria-hidden="true">+</i></summary>
+    <form class="bk" id="bookForm" novalidate>
       <noscript><p class="bk-nojs">The booking form needs JavaScript. Message us on <a href="https://wa.me/918129662890?text=Hi%2C%20I%27d%20like%20to%20book%20a%20session%20at%20V%C4%80NA%20Wellness%20Spa.">WhatsApp</a> or call <a href="tel:+918129662890">+91 81296 62890</a> instead.</p></noscript>
       <fieldset class="bk-step">
         <legend><span>1</span>Treatment</legend>
@@ -1619,12 +1640,13 @@ body.bko-open{overflow:hidden}
 
       <p class="bk-error" id="bkError" role="alert" hidden></p>
       <button class="btn btn-primary bk-submit" type="submit">Request on WhatsApp</button>
-      <p class="bk-small">Opens WhatsApp with your request to +91 81296 62890. Nothing is sent until you press send. We'll reply to confirm, usually within the hour.</p>
+      <p class="bk-small">Opens WhatsApp with your request to +91 81296 62890. Nothing is sent until you press send. We'll reply to confirm your slot.</p>
       <div class="bk-done" id="bkDone" hidden>
         <p><b>Almost there.</b> WhatsApp should have opened with your request — press <b>send</b> and we'll confirm your slot.</p>
         <p>Didn't open? <a id="bkFallback" href="#" target="_blank" rel="noopener noreferrer">Tap here to open WhatsApp</a>, or call <a href="tel:+918129662890">+91 81296 62890</a>.</p>
       </div>
     </form>
+    </details>
 
     <div class="book-after reveal">
       <ul class="book-list">
@@ -1778,7 +1800,7 @@ body.bko-open{overflow:hidden}
   sel.addEventListener('change',function(){var t=info[sel.value];if(t&&t.two) form.querySelector('input[name=guests][value="2"]').checked=true;});
   /* preselect from a service page: /?book=deep#book */
   var pre=(location.search.match(/[?&]book=([a-z_]+)/)||[])[1];
-  if(pre){for(var k=0;k<sel.options.length;k++){if(sel.options[k].value.indexOf(pre+'|')===0){sel.selectedIndex=k;sel.dispatchEvent(new Event('change'));break;}}}
+  if(pre){document.getElementById('bookWa').open=true;for(var k=0;k<sel.options.length;k++){if(sel.options[k].value.indexOf(pre+'|')===0){sel.selectedIndex=k;sel.dispatchEvent(new Event('change'));break;}}}
 
   form.addEventListener('submit',function(e){e.preventDefault();
     var t=sel.value, day=form.querySelector('input[name=day]:checked'), time=form.querySelector('input[name=time]:checked'),
@@ -1809,6 +1831,23 @@ body.bko-open{overflow:hidden}
 /* Header state */
 const head=document.getElementById('siteHead');
 addEventListener('scroll',()=>head.classList.toggle('scrolled',scrollY>40),{passive:true});
+
+/* Phone menu: fold each group; the first starts open, jump chips open theirs */
+(function(){
+  var mq=matchMedia('(max-width:780px)'), groups=[...document.querySelectorAll('.tx-list .tx-group')].map(function(h,i){
+    var rows=[],n=h.nextElementSibling; while(n&&!n.classList.contains('tx-group')){rows.push(n);n=n.nextElementSibling}
+    return {h:h,rows:rows,label:h.innerHTML,open:i===0}});
+  function set(g,o){g.open=o;g.rows.forEach(function(r){r.hidden=!o});var b=g.h.querySelector('button');if(b)b.setAttribute('aria-expanded',o)}
+  function layout(){groups.forEach(function(g){
+    g.h.classList.toggle('fold',mq.matches);
+    if(!mq.matches){g.h.innerHTML=g.label;g.rows.forEach(function(r){r.hidden=false});return}
+    g.h.innerHTML='<button type="button"><span>'+g.label+'</span><i aria-hidden="true">+</i></button>';
+    g.h.firstChild.addEventListener('click',function(){set(g,!g.open)});set(g,g.open)})}
+  function fromHash(){groups.forEach(function(g){if(mq.matches&&location.hash==='#'+g.h.id)set(g,true)})}
+  layout();fromHash();mq.addEventListener('change',layout);addEventListener('hashchange',fromHash);
+  document.querySelectorAll('.tx-jump a').forEach(function(a){a.addEventListener('click',function(){
+    if(mq.matches)groups.forEach(function(g){if(a.hash==='#'+g.h.id)set(g,true)})})});
+})();
 
 /* FAQ accordion */
 document.querySelectorAll('.faq-q').forEach((btn,i)=>{
