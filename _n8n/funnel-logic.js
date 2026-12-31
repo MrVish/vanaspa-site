@@ -90,7 +90,7 @@ const R = {
   location: (to) => [
     { messaging_product: 'whatsapp', to, type: 'location',
       location: { latitude: CFG.lat, longitude: CFG.lng, name: 'VĀNA Wellness Spa', address: CFG.address } },
-    text(to, `We're at E Tower, 1st & 2nd Floor, Kollamkudimugal Road, Athani, Kakkanad — a few minutes from Infopark. Parking on site, lift to both floors.\n\nGoogle Maps: ${CFG.mapsUrl}`),
+    text(to, `We're at E Tower, 1st & 2nd Floor, Kollamkudimugal Road, Athani, Kakkanad — a few minutes from Infopark. Parking on site.\n\nGoogle Maps: ${CFG.mapsUrl}`),
   ],
   hours: (to) => [text(to, `We're open every day:\nMonday – Thursday, 12 PM – 9 PM\nFriday – Sunday, 11 AM – 9:30 PM\n\nThe last session starts 90 minutes before closing.`)],
   website: (to) => [text(to, `Website: ${CFG.site}\nMenu & prices: ${CFG.site}/#treatments\nOffers & memberships: ${CFG.site}/offers/\nInstagram: ${CFG.instagram}`)],

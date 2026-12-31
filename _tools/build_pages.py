@@ -29,6 +29,9 @@ MAPS_URL = "https://share.google/J33BrEqedsUDC5wgM"
 BOOK_URL = "https://vana-wellness-spa-kollamkudimugal-rd-athani-kakkanad.book.zodule.ai/"
 INSTAGRAM = "https://www.instagram.com/vana_wellness_spa/"
 REVIEW_URL = "https://g.page/r/CfdIXf59w68UEBM/review"
+# Google rating shown on every page. Also shown in index.html (hero badge and #reviews): update both together.
+RATING = "4.9"
+REVIEW_COUNT = 42
 
 # ── Menu: single source of prices (INR) ──────────────────────────────────────
 # Mirrors the printed treatment booklet.
@@ -241,7 +244,7 @@ VISIT = """<section class="band band-sand" id="visit">
       <div>
         <h3>Where</h3>
         <p class="big">{a0},<br>{a1}</p>
-        <p>A few minutes from Infopark and SmartCity. Parking on site, lift access.</p>
+        <p>A few minutes from Infopark and SmartCity. Parking on site.</p>
         <p style="margin-top:14px"><a class="btn btn-dark" href="{maps}" target="_blank" rel="noopener">Open in Google Maps</a></p>
       </div>
       <div>
@@ -270,6 +273,10 @@ def cta_band(title, text, book_msg):
     <p class="cta-note">Online booking shows which slots are free, so you can pick one that suits you.</p>
   </div>
 </section>""".format(title=title, text=text, book=BOOK_URL, wa=wa(book_msg), svg=WA_SVG, tel=PHONE_TEL, phone=PHONE_DISPLAY)
+
+
+def rating_html():
+    return '<a class="p-rating" href="/#reviews"><span aria-hidden="true">★★★★★</span><u>{} on Google · {} reviews</u></a>'.format(RATING, REVIEW_COUNT)
 
 
 def related_html(slugs):
@@ -372,6 +379,7 @@ document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.
       <h1>{h1}</h1>
       <p class="p-lede">{lede}</p>
       {facts}
+      {rating}
       <div class="p-ctas">
         <a class="btn btn-primary" href="{book}" target="_blank" rel="noopener">Book online</a>
         <a class="btn btn-dark" href="{cta2_url}">{cta2}</a>
@@ -396,7 +404,7 @@ document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.
 """.format(
         title_e=html.escape(p["title"], quote=True), desc=html.escape(p["description"], quote=True), url=url, site=SITE, image=p["image"],
         ogtype="article" if p.get("article") else "website", ld=ld, header=header(book_msg), crumbs=crumb_html,
-        eyebrow=p["eyebrow"], h1=p["h1"], lede=p["lede"], facts=facts, wa=wa(book_msg), svg=WA_SVG, book=BOOK_URL,
+        eyebrow=p["eyebrow"], h1=p["h1"], lede=p["lede"], facts=facts, rating=rating_html(), wa=wa(book_msg), svg=WA_SVG, book=BOOK_URL,
         cta2_url=p.get("cta2_url", "#details"), cta2=p.get("cta2", "Prices &amp; details"),
         alt=html.escape(p["alt"], quote=True), body=p["body"], faqs=faqs,
         cta=cta_band(p.get("cta_title", "Book your session"), p.get("cta_text", "Book online and pick a free slot, or message us on WhatsApp with a day and time and we'll confirm it. Either way, we send three short questions the day before so your therapist is ready when you arrive."), book_msg),
@@ -471,7 +479,7 @@ PAGES.append(dict(
         ("Which massage is best for neck and shoulder pain from desk work?", "Deep Tissue Release if the tension is long-standing, or a 30/45-minute Neck, Back &amp; Shoulders session if you want a quick reset after work. See our note on <a href=\"/journal/massage-for-neck-and-shoulder-tension-desk-work/\">massage for desk tension</a>."),
         ("Can I ask for a female therapist?", "Yes. Tell us on WhatsApp or by phone when you book and we'll arrange it."),
         ("How late can I book a massage?", "We're open until 9 PM Monday to Thursday and 9:30 PM Friday to Sunday. The last session begins 90 minutes before closing."),
-        ("Is there parking?", "Yes, parking is on site at E Tower, Athani, with lift access to both floors."),
+        ("Is there parking?", "Yes, parking is on site at E Tower, Athani."),
     ],
     related=["deep-tissue-massage-kakkanad", "couples-spa-kakkanad", "spa-near-infopark"],
     book_msg="Hi, I'd like to book a massage at VĀNA.",

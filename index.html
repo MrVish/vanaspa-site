@@ -163,11 +163,6 @@
     },
     {
      "@type": "LocationFeatureSpecification",
-     "name": "Lift access",
-     "value": true
-    },
-    {
-     "@type": "LocationFeatureSpecification",
      "name": "Female therapist on request",
      "value": true
     }
@@ -531,7 +526,7 @@
      "name": "Where is VĀNA Wellness Spa?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "On the 1st and 2nd floors of E Tower, Kollamkudimugal Road, Athani, Kakkanad, Kochi 682030 — a few minutes from Infopark, SmartCity and CUSAT. Parking is on site, with lift access."
+      "text": "On the 1st and 2nd floors of E Tower, Kollamkudimugal Road, Athani, Kakkanad, Kochi 682030 — a few minutes from Infopark, SmartCity and CUSAT. Parking is on site."
      }
     },
     {
@@ -726,6 +721,27 @@ body::before{
 .strip-item:hover{background:var(--paper)}
 .strip-big{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--ink)}
 .strip-small{margin-top:7px;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+
+/* ── Reviews ────────────────────────────── */
+.stars{color:var(--gold-mid);letter-spacing:.12em}
+.hero-rating{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font-size:13px;color:var(--cream);opacity:0;animation:fadeUp 1s var(--ease) 1.05s both}
+.hero-rating .stars{color:var(--gold-lt)}
+.hero-rating u{text-decoration-color:rgba(230,194,119,.5);text-underline-offset:4px}
+.rev-band{background:var(--cream)}
+.rev-score{display:inline-flex;align-items:center;gap:16px;margin-top:26px;text-align:left;font-size:13px;line-height:1.6;color:var(--soft)}
+.rev-score b{font-family:var(--serif);font-weight:400;font-size:58px;line-height:1;color:var(--ink)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px}
+@media(max-width:900px){.rev-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.rev-grid{grid-template-columns:1fr;gap:14px;margin-top:32px}}
+.rev-card{display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:30px 28px;background:var(--paper);border:1px solid var(--hair)}
+.rev-card blockquote{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.55;color:var(--ink)}
+.rev-card figcaption{font-size:13px;color:var(--soft)}
+.rev-card b{display:block;font-weight:500;color:var(--ink)}
+.rev-note{margin-top:22px;text-align:center;font-size:12px;color:var(--faint)}
+.rev-ctas{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px 28px;margin-top:26px}
+.rev-btn{border-color:var(--ink);color:var(--ink)}
+.rev-btn:hover{background:var(--ink);color:var(--cream)}
+.rev-write{font-size:13px;color:var(--terra);border-bottom:1px solid var(--hair-gold)}
 
 /* ── Story ──────────────────────────────── */
 .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
@@ -1182,6 +1198,7 @@ body.bko-open{overflow:hidden}
     <a href="#treatments">Treatments</a>
     <a href="/couples-spa-kakkanad/">Couples</a>
     <a href="/offers/">Offers</a>
+    <a href="#reviews">Reviews</a>
     <a href="#visit">Visit</a>
     <a class="head-cta" href="https://vana-wellness-spa-kollamkudimugal-rd-athani-kakkanad.book.zodule.ai/" target="_blank" rel="noopener" data-book>Book Now</a>
   </nav>
@@ -1192,6 +1209,7 @@ body.bko-open{overflow:hidden}
   <a href="#treatments">Treatments</a>
   <a href="/couples-spa-kakkanad/">Couples Spa</a>
   <a href="/offers/">Offers</a>
+  <a href="#reviews">Reviews</a>
   <a href="#visit">Visit</a>
   <a class="mm-cta" href="https://vana-wellness-spa-kollamkudimugal-rd-athani-kakkanad.book.zodule.ai/" target="_blank" rel="noopener" data-book>Book Now</a>
   <span class="mm-foot">VĀNA · Athani, Kakkanad · Open every day</span>
@@ -1214,6 +1232,7 @@ body.bko-open{overflow:hidden}
       are private, and your therapist already knows what you need.
       Open every day, into the evening.
     </p>
+    <a class="hero-rating" href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span><u>4.9 on Google · 42 reviews</u></a>
     <div class="hero-ctas">
       <a class="btn btn-primary" href="https://vana-wellness-spa-kollamkudimugal-rd-athani-kakkanad.book.zodule.ai/" target="_blank" rel="noopener" data-book>Book online</a>
       <a class="btn btn-ghost" href="#treatments">See the Menu</a>
@@ -1388,6 +1407,50 @@ body.bko-open{overflow:hidden}
   </div>
 </section>
 
+<!-- ── Reviews ────────────────────────────────
+     Real Google reviews, excerpted word for word. When the rating or count changes, update it here,
+     in the hero badge above, and in RATING / REVIEW_COUNT in _tools/build_pages.py. -->
+<section class="rev-band" id="reviews">
+  <div class="sect">
+    <div class="reveal t-center">
+      <span class="eyebrow center">Guest Reviews</span>
+      <h2 class="title" style="margin-top:18px">In our guests' words</h2>
+      <p class="rev-score"><b>4.9</b><span><span class="stars" aria-hidden="true">★★★★★</span><br>out of 5 from 42 Google reviews</span></p>
+    </div>
+    <div class="rev-grid reveal">
+      <figure class="rev-card">
+        <blockquote>“My back and shoulders had been tight for ages, and the therapist found every knot and worked through them with absolutely no rush.”</blockquote>
+        <figcaption><b>Deepak M.</b><span>Deep tissue massage</span></figcaption>
+      </figure>
+      <figure class="rev-card">
+        <blockquote>“The spa therapist was very attentive, professional, and made me feel comfortable throughout the entire session. I left feeling much calmer, more peaceful, and completely refreshed.”</blockquote>
+        <figcaption><b>Amrita S.</b><span>Swedish massage</span></figcaption>
+      </figure>
+      <figure class="rev-card">
+        <blockquote>“We came as a group of four and appreciated how accommodating and flexible the team was with our booking and different preferences.”</blockquote>
+        <figcaption><b>Mansour</b><span>Group of four</span></figcaption>
+      </figure>
+      <figure class="rev-card">
+        <blockquote>“The staff were very attentive and checked our preferences throughout the session, which made us feel really comfortable.”</blockquote>
+        <figcaption><b>Akhil N.</b><span>Facial, head, neck &amp; shoulders</span></figcaption>
+      </figure>
+      <figure class="rev-card">
+        <blockquote>“Great ambience, clean and hygienic surroundings, and a truly positive vibe. The whole experience was relaxing and refreshing.”</blockquote>
+        <figcaption><b>Jithin K.</b><span>Deep tissue massage</span></figcaption>
+      </figure>
+      <figure class="rev-card">
+        <blockquote>“Nice aesthetics and well maintained. The staff were very responsive to feedback and made us feel super comfortable.”</blockquote>
+        <figcaption><b>Lakshmi M.</b><span>Google review</span></figcaption>
+      </figure>
+    </div>
+    <p class="rev-note">Excerpts from public Google reviews. Rating as of 31 December 2026.</p>
+    <div class="rev-ctas">
+      <a class="btn rev-btn" href="https://www.google.com/maps/place/V%C4%80NA+Wellness+Spa/@10.0198624,76.35337,17z/data=!4m8!3m7!1s0x3b080dba549cd287:0x14afc37dfe5d48f7!8m2!3d10.0198624!4d76.35337!9m1!1b1!16s%2Fg%2F11zfmxz5ql" target="_blank" rel="noopener">Read all reviews on Google</a>
+      <a class="rev-write" href="https://g.page/r/CfdIXf59w68UEBM/review" target="_blank" rel="noopener">Been to VĀNA? Leave a review</a>
+    </div>
+  </div>
+</section>
+
 <!-- ── Who it's for ───────────────────────── -->
 <section class="who-band" id="who">
   <div class="sect">
@@ -1519,7 +1582,7 @@ body.bko-open{overflow:hidden}
     </div>
     <div class="faq-item">
       <button class="faq-q" aria-expanded="false"><span>Where is VĀNA Wellness Spa?</span><span class="chev" aria-hidden="true">+</span></button>
-      <div class="faq-a"><p>On the 1st and 2nd floors of E Tower, Kollamkudimugal Road, Athani, Kakkanad, Kochi 682030 — a few minutes from Infopark, SmartCity and CUSAT. Parking is on site, with lift access.</p></div>
+      <div class="faq-a"><p>On the 1st and 2nd floors of E Tower, Kollamkudimugal Road, Athani, Kakkanad, Kochi 682030 — a few minutes from Infopark, SmartCity and CUSAT. Parking is on site.</p></div>
     </div>
     <div class="faq-item">
       <button class="faq-q" aria-expanded="false"><span>How much does a massage cost at VĀNA?</span><span class="chev" aria-hidden="true">+</span></button>
@@ -1559,7 +1622,7 @@ body.bko-open{overflow:hidden}
       <div class="visit-block">
         <h3>Where</h3>
         <p class="big">E Tower, 1st &amp; 2nd Floor,<br>Kollamkudimugal Road, Athani,<br>Kakkanad, Kochi 682030</p>
-        <p style="margin-top:14px">A few minutes from Infopark &amp; SmartCity<br>Parking on site · Lift access</p>
+        <p style="margin-top:14px">A few minutes from Infopark &amp; SmartCity<br>Parking on site</p>
         <div class="visit-cta">
           <a class="btn btn-dark" href="https://share.google/J33BrEqedsUDC5wgM" target="_blank" rel="noopener">Open in Maps</a>
         </div>

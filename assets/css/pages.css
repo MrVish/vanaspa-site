@@ -55,6 +55,9 @@ h3{font-size:22px;font-weight:500;line-height:1.25}
 .p-facts div{flex:1;min-width:130px;padding:16px 14px 16px 0}
 .p-facts b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:22px;color:var(--ink)}
 .p-facts small{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.p-rating{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:13px;color:var(--ink)}
+.p-rating span{color:#B0832E;letter-spacing:.12em}
+.p-rating u{text-decoration-color:var(--hair-gold);text-underline-offset:4px}
 .p-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .p-figure{position:relative;overflow:hidden;border-radius:3px;box-shadow:var(--shadow)}
 .p-figure img{width:100%;aspect-ratio:4/3.3;object-fit:cover}

@@ -51,7 +51,7 @@ knots and desk tension → **Deep Tissue** (vanaspa.com/deep-tissue-massage-kakk
 
 ### `/location` — Directions
 > We're at E Tower, 1st & 2nd Floor, Kollamkudimugal Road, Athani, Kakkanad — a few minutes from Infopark.
-> Parking on site, lift to both floors.
+> Parking on site.
 > Map: https://share.google/J33BrEqedsUDC5wgM
 
 *Tip: also send your location pin (📎 → Location) — it opens straight in their map app.*
