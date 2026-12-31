@@ -210,9 +210,24 @@ def header(book_msg):
     <a href="/massage-kakkanad/">Massage</a>
     <a href="/couples-spa-kakkanad/">Couples</a>
     <a href="/offers/">Offers</a>
+    <a href="/#reviews">Reviews</a>
     <a href="/#visit">Visit</a>
     <a class="head-cta" href="{book}" target="_blank" rel="noopener">Book online</a>
   </nav>
+  <details class="m-nav">
+    <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="Mobile">
+      <a href="/">Home</a>
+      <a href="/massage-kakkanad/">Massage</a>
+      <a href="/couples-spa-kakkanad/">Couples spa</a>
+      <a href="/facials-body-care/">Facials &amp; body</a>
+      <a href="/manicure-pedicure-kakkanad/">Manicure &amp; pedicure</a>
+      <a href="/spa-prices-kakkanad/">Prices</a>
+      <a href="/offers/">Offers &amp; memberships</a>
+      <a href="/#reviews">Reviews</a>
+      <a href="/#visit">Hours &amp; directions</a>
+    </nav>
+  </details>
 </header>""".format(book=BOOK_URL)
 
 
@@ -283,7 +298,7 @@ def related_html(slugs):
     cards = []
     for s in slugs:
         p = PAGE_INDEX[s]
-        cards.append('<a href="/{}/"><b>{}</b><span>{}</span><em>{}</em></a>'.format(s, p["card_title"], p["card_text"], p.get("card_price", "Read more")))
+        cards.append('<a href="/{}/"><img src="{}-800.webp" width="800" height="450" loading="lazy" alt=""><b>{}</b><span>{}</span><em>{}</em></a>'.format(s, p["image"][:-4], p["card_title"], p["card_text"], p.get("card_price", "Read more")))
     return '<div class="related">{}</div>'.format("".join(cards))
 
 
@@ -360,9 +375,8 @@ document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.
 <meta property="og:image" content="{site}{image}">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@300;400;500&family=Plus+Jakarta+Sans:ital,wght@1,800&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/dm-sans-latin-wght-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cormorant-garamond-latin-wght-italic.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/pages.css">
 <script type="application/ld+json">
 {ld}
@@ -386,7 +400,7 @@ document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.
       </div>
     </div>
     <figure class="p-figure">
-      <img src="{image}" alt="{alt}">
+      <img src="{webp}.webp" srcset="{webp}-800.webp 800w, {webp}.webp 1600w" sizes="(max-width:860px) 92vw, 500px" width="1600" height="900" fetchpriority="high" alt="{alt}">
       <figcaption>Design visualisation of the space at VĀNA</figcaption>
     </figure>
   </section>
@@ -399,12 +413,17 @@ document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.
 </main>
 {footer}
 <a class="fa-wa" href="{wa}" target="_blank" rel="noopener" aria-label="Message VĀNA on WhatsApp">{svg}</a>
+<div class="m-bar" aria-label="Quick contact">
+  <a class="mb-book" href="{book}" target="_blank" rel="noopener">Book</a>
+  <a class="mb-call" href="tel:{tel}">Call</a>
+  <a class="mb-wa" href="{wa}" target="_blank" rel="noopener">WhatsApp</a>
+</div>
 </body>
 </html>
 """.format(
-        title_e=html.escape(p["title"], quote=True), desc=html.escape(p["description"], quote=True), url=url, site=SITE, image=p["image"],
+        title_e=html.escape(p["title"], quote=True), desc=html.escape(p["description"], quote=True), url=url, site=SITE, image=p["image"], webp=p["image"][:-4],
         ogtype="article" if p.get("article") else "website", ld=ld, header=header(book_msg), crumbs=crumb_html,
-        eyebrow=p["eyebrow"], h1=p["h1"], lede=p["lede"], facts=facts, rating=rating_html(), wa=wa(book_msg), svg=WA_SVG, book=BOOK_URL,
+        eyebrow=p["eyebrow"], h1=p["h1"], lede=p["lede"], facts=facts, rating=rating_html(), tel=PHONE_TEL, wa=wa(book_msg), svg=WA_SVG, book=BOOK_URL,
         cta2_url=p.get("cta2_url", "#details"), cta2=p.get("cta2", "Prices &amp; details"),
         alt=html.escape(p["alt"], quote=True), body=p["body"], faqs=faqs,
         cta=cta_band(p.get("cta_title", "Book your session"), p.get("cta_text", "Book online and pick a free slot, or message us on WhatsApp with a day and time and we'll confirm it. Either way, we send three short questions the day before so your therapist is ready when you arrive."), book_msg),
@@ -1071,7 +1090,7 @@ PAGES.append(dict(
 # ── Journal ──────────────────────────────────────────────────────────────────
 PAGES.append(dict(
     slug="journal/swedish-vs-deep-tissue-massage",
-    title="Swedish vs Deep Tissue Massage: Which Should You Choose? | VĀNA Kakkanad",
+    title="Swedish vs Deep Tissue Massage: Which to Choose? | VĀNA",
     description="Swedish or deep tissue massage? How they differ in pressure, pace and purpose, who each one suits, and how to choose between them.",
     crumb="Swedish vs deep tissue", crumbs=[("Journal", SITE + "/journal/")],
     card_title="Swedish vs deep tissue massage", card_text="Which should you choose? Pressure, pace and purpose compared.", card_price="Read the guide",
@@ -1128,7 +1147,7 @@ PAGES.append(dict(
 
 PAGES.append(dict(
     slug="journal/massage-for-neck-and-shoulder-tension-desk-work",
-    title="Massage for Neck & Shoulder Tension from Desk Work | VĀNA, near Infopark",
+    title="Massage for Desk-Work Neck & Shoulder Tension | VĀNA",
     description="Why desk work tightens your neck, shoulders and upper back, which massage helps, how often to come, and three small habits between sessions.",
     crumb="Desk tension", crumbs=[("Journal", SITE + "/journal/")],
     card_title="Massage for desk tension", card_text="Neck, shoulders and upper back — what helps and how often.", card_price="Read the guide",
@@ -1200,7 +1219,36 @@ def build_journal_index():
     return p
 
 
+def build_404():
+    links = [("/massage-kakkanad/", "Massage"), ("/couples-spa-kakkanad/", "Couples spa"), ("/spa-prices-kakkanad/", "Prices"), ("/#visit", "Hours &amp; directions")]
+    return """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | VĀNA Wellness Spa</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/pages.css">
+</head>
+<body>
+{header}
+<main class="wrap nf">
+  <p class="eyebrow">Page not found</p>
+  <h1>This path doesn't lead anywhere</h1>
+  <p class="p-lede">The page may have moved. These should get you where you were going.</p>
+  <p class="nf-links">{links}</p>
+  <div class="p-ctas"><a class="btn btn-primary" href="{book}" target="_blank" rel="noopener">Book online</a><a class="btn btn-dark" href="/">Go to the homepage</a></div>
+</main>
+{footer}
+</body>
+</html>
+""".format(header=header(""), footer=footer(), book=BOOK_URL, links="".join('<a href="{}">{}</a>'.format(u, n) for u, n in links))
+
+
 def main():
+    with open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8") as f:
+        f.write(build_404())
     pages = PAGES + [build_journal_index()]
     for p in pages:
         out_dir = os.path.join(ROOT, p["slug"])
