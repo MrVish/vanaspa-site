@@ -37,7 +37,8 @@
 <meta name="theme-color" content="#23311E">
 
 <link rel="canonical" href="https://vanaspa.com/">
-<link rel="preload" as="image" href="/assets/img/hero-reception.jpg">
+<link rel="preload" as="image" type="image/webp" href="/assets/img/hero-phone.webp" media="(max-width:780px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="/assets/img/hero-reception.webp" media="(min-width:781px)" fetchpriority="high">
 
 <!-- Open Graph -->
 <meta property="og:type"         content="website">
@@ -584,11 +585,18 @@
 </script>
 
 <!-- Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=DM+Sans:wght@200;300;400;500&family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;1,800&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/dm-sans-latin-wght-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plus-jakarta-sans-latin-wght-italic.woff2" crossorigin>
 
 <style>
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:100 1000;font-display:swap;src:url(/assets/fonts/dm-sans-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+100-107, U+10A-11B, U+11E-123, U+126-130, U+132-133, U+136-137, U+139-148, U+14A-151, U+154-15B, U+15E-165, U+168-17E, U+18F, U+192, U+1FC-1FD, U+218-21B, U+237, U+259, U+2C7, U+2DD, U+300-304, U+306-308, U+30A-30C, U+326-328, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+1EF8-1EF9, U+2020, U+20A8, U+20B9-20BA, U+20BD, U+2113}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:100 1000;font-display:swap;src:url(/assets/fonts/dm-sans-latin-wght-normal.woff2) format('woff2');unicode-range:U+D, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 700;font-display:swap;src:url(/assets/fonts/cormorant-garamond-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+18F, U+192, U+197, U+1A0-1A1, U+1AF-1B0, U+1CD-1DC, U+1E2-1E3, U+1E6-1EB, U+1F8-21B, U+232-233, U+237, U+244, U+251, U+259, U+261, U+268, U+289, U+2BC, U+2BE-2BF, U+2C7-2C8, U+2CA-2CC, U+2DD, U+300-301, U+303-304, U+306-309, U+30B-30C, U+30F, U+311, U+31B, U+323, U+326-328, U+32D-32E, U+331, U+1DB0, U+1E0C-1E0F, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E30-1E31, U+1E36-1E3B, U+1E3E-1E4B, U+1E5A-1E63, U+1E6C-1E6F, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A4, U+20A6-20A7, U+20AA-20AB, U+20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BD, U+2113, U+A729, U+A78B-A78C}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 700;font-display:swap;src:url(/assets/fonts/cormorant-garamond-latin-wght-normal.woff2) format('woff2');unicode-range:U+20-7E, U+A0-B4, U+B6-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+202F, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300 700;font-display:swap;src:url(/assets/fonts/cormorant-garamond-latin-ext-wght-italic.woff2) format('woff2');unicode-range:U+0, U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+18F, U+192, U+197, U+1A0-1A1, U+1AF-1B0, U+1CD-1DC, U+1E2-1E3, U+1E6-1EB, U+1F8-21B, U+232-233, U+237, U+244, U+251, U+259, U+261, U+268, U+289, U+2BC, U+2BE-2BF, U+2C7, U+2CA-2CB, U+2DD, U+300-301, U+303-304, U+306-309, U+30B-30C, U+30F, U+311, U+31B, U+323, U+326-328, U+32D-32E, U+331, U+1E0C-1E0F, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E30-1E31, U+1E36-1E3B, U+1E3E-1E4B, U+1E5A-1E63, U+1E6C-1E6F, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A4, U+20A6-20A7, U+20AA-20AB, U+20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BD, U+2113, U+A729, U+A78B-A78C}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300 700;font-display:swap;src:url(/assets/fonts/cormorant-garamond-latin-wght-italic.woff2) format('woff2');unicode-range:U+0, U+D, U+20-7E, U+A0-B4, U+B6-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+202F, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF}
+@font-face{font-family:'Plus Jakarta Sans';font-style:italic;font-weight:200 800;font-display:swap;src:url(/assets/fonts/plus-jakarta-sans-latin-ext-wght-italic.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+100-130, U+132-148, U+14A-151, U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1C4-1CC, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+259, U+2C7, U+2DD, U+300-301, U+303-304, U+306-309, U+30B-30C, U+30F, U+311, U+31B, U+323, U+326, U+328, U+32E, U+331, U+1E08-1E09, U+1E0C-1E0F, U+1E14-1E17, U+1E1C-1E1D, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E2E-1E2F, U+1E36-1E37, U+1E3A-1E3B, U+1E42-1E49, U+1E4C-1E53, U+1E5A-1E5B, U+1E5E-1E69, U+1E6C-1E6F, U+1E78-1E7B, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20AB, U+20AD-20AE, U+20B1-20B5, U+20B8-20BA, U+20BC-20BF, U+2113}
+@font-face{font-family:'Plus Jakarta Sans';font-style:italic;font-weight:200 800;font-display:swap;src:url(/assets/fonts/plus-jakarta-sans-latin-wght-italic.woff2) format('woff2');unicode-range:U+D, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+1FA-1FB, U+22A-22D, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215}
 :root{
   /* Warm "Last Light" palette */
   --paper:#F4ECDD; --cream:#FBF7EF; --sand:#EADCC6; --sand-deep:#E3D2B8;
@@ -608,7 +616,7 @@
 html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth;background:var(--paper)}
 body{font-family:var(--sans);font-weight:300;background:transparent;color:var(--ink);overflow-x:hidden;line-height:1.5}
 a{text-decoration:none;color:inherit}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 ::selection{background:rgba(162,74,34,.22);color:var(--ink)}
 
 /* Living "last light" atmosphere */
@@ -898,15 +906,12 @@ body::before{
   *,*::before,*::after{animation-duration:.001s !important;animation-delay:0s !important;transition-duration:.001s !important}
   .reveal{opacity:1;transform:none}
   .hero-img{animation:none;transform:scale(1.02)}
-  body{opacity:1 !important;animation:none !important}
   .hero-leaf,.botanical.sway,.brand-band img,.atmos i{animation:none !important}
   [data-parallax]{translate:none !important}
 }
 
 /* ═══ Premium motion & atmosphere ═══════════ */
 /* Soft page-load fade */
-body{opacity:0;animation:pageIn 1.1s var(--ease) both}
-@keyframes pageIn{to{opacity:1}}
 
 /* Animated nav underline */
 .head-nav a:not(.head-cta){position:relative;padding-bottom:4px}
@@ -1164,6 +1169,71 @@ body.bko-open{overflow:hidden}
   .book-online .btn{flex:1 1 100%;justify-content:center}
 }
 @media(min-width:781px){.fa-book{display:inline-flex}.fa-call{display:none}}
+
+/* ── Audit refresh, Dec 2026: larger text, photo cards, calmer hero, column footer ── */
+.hero-veil{background:
+  linear-gradient(90deg,rgba(18,22,14,.80) 0%,rgba(18,22,14,.58) 34%,rgba(18,22,14,.12) 66%,transparent 100%),
+  linear-gradient(180deg,rgba(24,22,14,.42) 0%,transparent 26%,transparent 60%,rgba(20,24,15,.72) 100%)}
+.start{background:var(--cream);padding:clamp(56px,7vw,88px) 40px 0;text-align:center}
+.start .title{font-size:clamp(30px,3.6vw,44px)}
+.site-head.scrolled .head-mark g:nth-child(1){stroke:#B0832E}
+.site-head.scrolled .head-mark g:nth-child(2){stroke:#23201A}
+.start-grid{max-width:1100px;margin:36px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;text-align:left}
+.start-card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--hair);padding-bottom:24px;overflow:hidden;transition:border-color .3s}
+.start-card:hover{border-color:var(--terra)}
+.start-card img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.start-card span{padding:0 24px}
+.sc-t{margin-top:20px;font-family:var(--serif);font-style:italic;font-size:27px;line-height:1.2;color:var(--ink)}
+.sc-d{margin:8px 0 14px;font-size:15px;line-height:1.65;color:var(--soft)}
+.sc-p{margin-top:auto;font-size:14.5px;font-weight:500;color:var(--terra)}
+.tx-wide{grid-column:1/-1}
+.tx-list{max-width:1060px}
+.site-foot{padding:64px 40px 40px}
+.foot-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1.6fr .8fr;gap:56px}
+.foot-brand{color:rgba(251,247,239,.92)}
+.foot-about{margin-top:14px;font-size:14px;line-height:1.8;color:rgba(251,247,239,.76)}
+.foot-h{font-size:13px;font-weight:500;color:var(--gold-lt);margin-bottom:12px}
+.site-foot ul{list-style:none}
+.site-foot li a{display:block;padding:5px 0;font-size:14px;line-height:1.5;color:rgba(251,247,239,.84)}
+.site-foot a:hover{color:var(--gold-lt)}
+.foot-2{columns:2;column-gap:28px}
+.foot-legal{max-width:1180px;margin:44px auto 0;padding-top:22px;border-top:1px solid rgba(251,247,239,.12);font-size:12.5px;letter-spacing:0;color:rgba(251,247,239,.7)}
+@media(max-width:860px){.start-grid{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr;gap:34px}}
+@media(max-width:780px){
+  .start{padding:52px 22px 0}
+  .start-card{display:grid;grid-template-columns:122px 1fr;column-gap:16px;padding:0}
+  .start-card img{grid-row:1/4;height:100%;aspect-ratio:auto}
+  .start-card span{padding:0 14px 0 0}
+  .sc-t{margin-top:14px;font-size:23px}.sc-d{margin:4px 0 8px;font-size:14px;line-height:1.5}.sc-p{padding-bottom:14px !important}
+  .hero-veil{background:linear-gradient(180deg,rgba(20,20,12,.34) 0%,rgba(20,24,15,.38) 40%,rgba(20,24,15,.80) 100%)}
+  .site-foot{padding:52px 22px 34px}
+}
+@media(min-width:781px){
+  .sect{padding-top:clamp(72px,8vw,104px);padding-bottom:clamp(72px,8vw,104px)}
+  .head-nav a{font-size:12px;letter-spacing:.16em}
+  .eyebrow{font-size:12px;letter-spacing:.28em}
+  .hero-eyebrow{font-size:12px;letter-spacing:.2em}
+  .hero-lede{font-size:16.5px;line-height:1.8;color:rgba(251,247,239,.92)}
+  .hero-rating{font-size:15px}
+  .btn{font-size:12.5px;letter-spacing:.16em}
+  .sub{font-size:16.5px;line-height:1.8}
+  .strip-small{font-size:12px;letter-spacing:.1em}
+  .tx-group{font-size:12.5px;letter-spacing:.16em}
+  .tx-name{font-size:23px}.tx-price{font-size:15.5px}.tx-desc{font-size:14.5px}
+  .tx-kind,.tx-time{font-size:12px !important;letter-spacing:.06em !important}
+  .tx-jump a{font-size:12.5px;letter-spacing:.08em}
+  .tx-links a{font-size:12.5px !important;letter-spacing:.05em !important}
+  .way-card p,.who-card p{font-size:15px;line-height:1.75}
+  .way-card p{color:rgba(251,247,239,.78)}
+  .story-copy p{font-size:16px;line-height:1.85}
+  .space-specs .l,.g-cap p{font-size:12px;letter-spacing:.1em}
+  .g-cap h3{font-size:24px}.g-cap p{color:rgba(251,247,239,.82)}
+  .render-note,.notify-note,.rev-note{font-size:13px;letter-spacing:.02em}
+  .faq-q{font-size:22px}.faq-a p{font-size:15.5px;line-height:1.8}
+  .visit-block h3{font-size:12.5px;letter-spacing:.2em}
+  .visit-block p,.visit-block a.line,.hours-row{font-size:15.5px}
+  .rev-score,.rev-card figcaption,.rev-write{font-size:14.5px}.rev-card blockquote{font-size:20px}
+}
 </style>
 </head>
 
@@ -1217,7 +1287,7 @@ body.bko-open{overflow:hidden}
 
 <!-- ── Hero ───────────────────────────────── -->
 <section class="hero" id="top">
-  <img class="hero-img" src="/assets/img/hero-reception.jpg" alt="The reception at VĀNA Wellness Spa in Kakkanad — a curved wooden desk under warm light, surrounded by greenery" fetchpriority="high">
+  <picture><source media="(max-width:780px)" srcset="/assets/img/hero-phone.webp" type="image/webp"><img class="hero-img" src="/assets/img/hero-reception.webp" width="1600" height="900" alt="The reception at VĀNA Wellness Spa in Kakkanad — a curved wooden desk under warm light, surrounded by greenery" fetchpriority="high"></picture>
   <div class="hero-veil" aria-hidden="true"></div>
   <div class="hero-leaf" aria-hidden="true" data-parallax="0.1" data-pmax="46"></div>
   <div class="hero-inner">
@@ -1248,6 +1318,16 @@ body.bko-open{overflow:hidden}
   <div class="strip-item"><div class="strip-big">From ₹2,500</div><div class="strip-small">60-min massage · full price</div></div>
   <div class="strip-item"><div class="strip-big">Minutes away</div><div class="strip-small">From Infopark · Parking on site</div></div>
 </div>
+
+<!-- ── Where to start ─────────────────────── -->
+<section class="start" aria-labelledby="startTitle">
+  <h2 class="title" id="startTitle">What do you need today?</h2>
+  <div class="start-grid">
+    <a class="start-card" href="/massage-kakkanad/"><img src="/assets/img/massage-800.webp" width="800" height="450" loading="lazy" alt="A back massage in a warm, low-lit room"><span class="sc-t">Massage</span><span class="sc-d">Swedish, Balinese, deep tissue and more, for tired shoulders and long weeks.</span><span class="sc-p">From ₹2,500 · 60 min</span></a>
+    <a class="start-card" href="/couples-spa-kakkanad/"><img src="/assets/img/couples-suite-800.webp" width="800" height="450" loading="lazy" alt="Two massage tables side by side in the couples suite"><span class="sc-t">Couples suite</span><span class="sc-d">Scrub, massage and private steam, side by side in a room of your own.</span><span class="sc-p">₹6,500 for two · 90 min</span></a>
+    <a class="start-card" href="/facials-body-care/"><img src="/assets/img/details-oils-800.webp" width="800" height="450" loading="lazy" alt="Oils, a rolled towel and a candle set out for a treatment"><span class="sc-t">Facials &amp; body</span><span class="sc-d">Facials, scrubs and wraps, on their own or added to a massage.</span><span class="sc-p">From ₹2,200 · 45 min</span></a>
+  </div>
+</section>
 
 <!-- ── Treatments ─────────────────────────── -->
 <section class="tx-band" id="treatments">
@@ -1280,7 +1360,7 @@ body.bko-open{overflow:hidden}
             <span class="tx-price">₹2,800 – 3,500</span>
             <div class="tx-meta"><span class="tx-desc">Slow, deliberate work into chronic knots. Built for desk shoulders and stubborn backs. <span style="color:var(--terra)">+ Complimentary 10-min steam &amp; shower</span></span><span class="tx-time">60 / 90 min</span></div>
           </div>
-          <div class="tx-row">
+          <div class="tx-row tx-wide">
             <h3 class="tx-name"><a href="/sports-massage-kakkanad/">Sports Recovery</a><span class="tx-kind">Sports massage</span></h3>
             <span class="tx-price">₹3,000 – 3,500</span>
             <div class="tx-meta"><span class="tx-desc">Targeted work for overused muscles — warm-up, release, recover. For runners, gym regulars and weekend athletes. <span style="color:var(--terra)">+ Complimentary 10-min steam &amp; shower</span></span><span class="tx-time">60 / 90 min</span></div>
@@ -1297,7 +1377,7 @@ body.bko-open{overflow:hidden}
             <span class="tx-price">₹3,800</span>
             <div class="tx-meta"><span class="tx-desc">Our finest ritual — scrub, massage and a private 15-minute steam &amp; shower, for one.</span><span class="tx-time">90 min</span></div>
           </div>
-          <div class="tx-row">
+          <div class="tx-row tx-wide">
             <h3 class="tx-name"><a href="/couples-spa-kakkanad/">Couples Signature</a><span class="tx-kind">Couples massage</span></h3>
             <span class="tx-price">₹6,500 for two</span>
             <div class="tx-meta"><span class="tx-desc">The Signature side by side in the couples suite, with a private 15-minute steam &amp; shower of its own. The one room we hold back — ask for it when you book.</span><span class="tx-time">90 min</span></div>
@@ -1495,7 +1575,7 @@ body.bko-open{overflow:hidden}
         <p>We are not a hotel spa, and we are not a clinic. Think of us the way you think of a favourite restaurant: a small place that does one beautiful thing properly, every single time. Here, that one thing is an hour that belongs entirely to you.</p>
       </div>
       <figure class="story-figure reveal">
-        <img src="/assets/img/brand-wall.jpg" alt="The VĀNA Wellness Spa name etched on a sunlit plaster wall beside olive branches" loading="lazy">
+        <img src="/assets/img/brand-wall.webp" srcset="/assets/img/brand-wall-800.webp 800w, /assets/img/brand-wall.webp 1600w" sizes="(max-width:720px) 92vw, 640px" width="1600" height="900" alt="The VĀNA Wellness Spa name etched on a sunlit plaster wall beside olive branches" loading="lazy">
       </figure>
     </div>
   </div>
@@ -1538,19 +1618,19 @@ body.bko-open{overflow:hidden}
   </ul>
   <div class="gallery reveal">
     <div class="g-item g-a">
-      <img src="/assets/img/couples-suite.jpg" alt="The couples suite at VĀNA Wellness Spa — two massage tables in warm, low light with a rain shower beyond" loading="lazy">
+      <img src="/assets/img/couples-suite.webp" srcset="/assets/img/couples-suite-800.webp 800w, /assets/img/couples-suite.webp 1600w" sizes="(max-width:720px) 92vw, 640px" width="1600" height="900" alt="The couples suite at VĀNA Wellness Spa — two massage tables in warm, low light with a rain shower beyond" loading="lazy">
       <div class="g-cap"><h3>The Couples Suite</h3><p>Private steam &amp; shower · Side by side</p></div>
     </div>
     <div class="g-item g-b">
-      <img src="/assets/img/treatment-room.jpg" alt="A treatment room at VĀNA Wellness Spa, Kakkanad — a single massage table dressed in cream and sage linen" loading="lazy">
+      <img src="/assets/img/treatment-room.webp" srcset="/assets/img/treatment-room-800.webp 800w, /assets/img/treatment-room.webp 1600w" sizes="(max-width:720px) 92vw, 640px" width="1600" height="900" alt="A treatment room at VĀNA Wellness Spa, Kakkanad — a single massage table dressed in cream and sage linen" loading="lazy">
       <div class="g-cap"><h3>The Treatment Rooms</h3><p>Three deluxe singles upstairs · Each with a private bath</p></div>
     </div>
     <div class="g-item g-c">
-      <img src="/assets/img/balcony-lounge.jpg" alt="The balcony retreat at VĀNA Wellness Spa at dusk, with cane chairs and lanterns overlooking the trees" loading="lazy">
+      <img src="/assets/img/balcony-lounge.webp" srcset="/assets/img/balcony-lounge-800.webp 800w, /assets/img/balcony-lounge.webp 1600w" sizes="(max-width:720px) 92vw, 640px" width="1600" height="900" alt="The balcony retreat at VĀNA Wellness Spa at dusk, with cane chairs and lanterns overlooking the trees" loading="lazy">
       <div class="g-cap"><h3>The Green-View Lounge</h3><p>Glass front · Arrive early, leave slowly</p></div>
     </div>
     <div class="g-item g-d">
-      <img src="/assets/img/corridor.jpg" alt="The arrival corridor at VĀNA Wellness Spa with warm wall lighting, plants and a staircase" loading="lazy">
+      <img src="/assets/img/corridor.webp" srcset="/assets/img/corridor-800.webp 800w, /assets/img/corridor.webp 1600w" sizes="(max-width:720px) 92vw, 640px" width="1600" height="900" alt="The arrival corridor at VĀNA Wellness Spa with warm wall lighting, plants and a staircase" loading="lazy">
       <div class="g-cap"><h3>The Arrival</h3><p>Reception · Steel stair · Retail nook</p></div>
     </div>
   </div>
@@ -1560,7 +1640,7 @@ body.bko-open{overflow:hidden}
 
 <!-- ── Brand quote band ───────────────────── -->
 <section class="brand-band" aria-label="VĀNA brand philosophy">
-  <img src="/assets/img/details-oils.jpg" alt="" aria-hidden="true" loading="lazy" data-parallax="0.08" data-pmax="26">
+  <img src="/assets/img/details-oils.webp" srcset="/assets/img/details-oils-800.webp 800w, /assets/img/details-oils.webp 1600w" sizes="100vw" width="1600" height="900" alt="" aria-hidden="true" loading="lazy" data-parallax="0.08" data-pmax="26">
   <div class="botanical sway" aria-hidden="true" style="left:4%;top:-5%;z-index:1;color:var(--gold-lt);opacity:.14"><svg viewBox="0 0 120 260" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M60 256C58 200 56 150 60 104 63 64 70 30 80 4"/><g fill="currentColor" stroke="none"><path d="M60 210c-20-4-32 4-34 20 18 2 30-4 34-20Z"/><path d="M61 188c19-6 31 2 34 18-18 3-30-3-34-18Z"/><path d="M62 162c-18-6-29 2-31 18 18 3 29-3 31-18Z"/><path d="M64 136c18-7 29 1 32 17-17 3-28-3-32-17Z"/><path d="M67 108c-17-7-27 1-29 17 17 3 27-3 29-17Z"/><path d="M71 80c17-8 27 0 30 16-17 3-27-3-30-16Z"/></g></svg></div>
   <blockquote class="brand-quote reveal">
     <p class="q">Step off the road, up one flight of stairs, and into somewhere that
@@ -1728,46 +1808,17 @@ body.bko-open{overflow:hidden}
 
 <!-- ── Footer ─────────────────────────────── -->
 <footer class="site-foot">
-  <div class="foot-inner">
-    <div class="foot-brand">VĀNA</div>
-    <p class="foot-about">
-      VĀNA Wellness Spa is a boutique wellness spa in Athani, Kakkanad, Kochi —
-      a few minutes from Infopark, SmartCity, Thrikkakara and CUSAT — offering Swedish,
-      aromatherapy, Balinese, deep tissue and sports massage, a private couples suite,
-      reflexology, facials, body scrubs and wraps, and manicure &amp; pedicure. Open every day.
-    </p>
-    <nav class="foot-links" aria-label="Footer">
-      <a href="#treatments">Menu</a>
-      <a href="/offers/">Offers</a>
-      <a href="#space">The Space</a>
-      <a href="#faq">FAQ</a>
-      <a href="#visit">Visit</a>
-      <a href="/journal/">Journal</a>
-      <a href="https://www.instagram.com/vana_wellness_spa/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://wa.me/918129662890" target="_blank" rel="noopener">WhatsApp</a>
-      <a href="https://g.page/r/CfdIXf59w68UEBM/review" target="_blank" rel="noopener">Review us on Google</a>
-    </nav>
-    <nav class="foot-links small" aria-label="Treatments">
-      <a href="/massage-kakkanad/">Massage in Kakkanad</a>
-      <a href="/deep-tissue-massage-kakkanad/">Deep tissue massage</a>
-      <a href="/swedish-massage-kakkanad/">Swedish massage</a>
-      <a href="/balinese-massage-kakkanad/">Balinese massage</a>
-      <a href="/sports-massage-kakkanad/">Sports massage</a>
-      <a href="/couples-spa-kakkanad/">Couples spa</a>
-      <a href="/facials-body-care/">Facials &amp; body</a>
-      <a href="/manicure-pedicure-kakkanad/">Manicure &amp; pedicure</a>
-      <a href="/spa-near-infopark/">Spa near Infopark</a>
-      <a href="/aromatherapy-massage-kakkanad/">Aromatherapy massage</a>
-      <a href="/four-hands-massage-kakkanad/">Four hands massage</a>
-      <a href="/foot-reflexology-kakkanad/">Foot reflexology</a>
-      <a href="/head-neck-shoulder-massage-kakkanad/">Head, neck &amp; shoulder massage</a>
-      <a href="/spa-prices-kakkanad/">Spa price list</a>
-    </nav>
-    <p class="foot-legal">
-      VĀNA Wellness Spa · operated by Vana Serene LLP · E Tower, Kollamkudimugal Road, Athani, Kakkanad, Kochi 682030 · +91 81296 62890<br>
-      Open seven days · Mon–Thu 12–9 PM, Fri–Sun 11 AM–9:30 PM · vanaspa.com
-    </p>
+  <div class="foot-grid">
+    <div>
+      <div class="foot-brand">VĀNA</div>
+      <p class="foot-about">A boutique wellness spa in Athani, Kakkanad, a few minutes from Infopark, SmartCity, Thrikkakara and CUSAT.</p>
+      <p class="foot-about">E Tower, 1st &amp; 2nd Floor, Kollamkudimugal Road, Athani, Kakkanad, Kochi 682030<br><a href="tel:+918129662890">+91 81296 62890</a><br><a href="mailto:hello@vanaspa.com">hello@vanaspa.com</a></p>
+      <p class="foot-about">Mon–Thu 12 PM – 9 PM<br>Fri–Sun 11 AM – 9:30 PM</p>
+    </div>
+    <nav aria-label="Treatments"><h2 class="foot-h">Treatments</h2><ul class="foot-2"><li><a href="/massage-kakkanad/">Massage in Kakkanad</a></li><li><a href="/deep-tissue-massage-kakkanad/">Deep tissue massage</a></li><li><a href="/swedish-massage-kakkanad/">Swedish massage</a></li><li><a href="/balinese-massage-kakkanad/">Balinese massage</a></li><li><a href="/sports-massage-kakkanad/">Sports massage</a></li><li><a href="/couples-spa-kakkanad/">Couples spa</a></li><li><a href="/facials-body-care/">Facials &amp; body</a></li><li><a href="/manicure-pedicure-kakkanad/">Manicure &amp; pedicure</a></li><li><a href="/aromatherapy-massage-kakkanad/">Aromatherapy massage</a></li><li><a href="/four-hands-massage-kakkanad/">Four hands massage</a></li><li><a href="/foot-reflexology-kakkanad/">Foot reflexology</a></li><li><a href="/head-neck-shoulder-massage-kakkanad/">Head, neck &amp; shoulder massage</a></li></ul></nav>
+    <nav aria-label="Footer"><h2 class="foot-h">More</h2><ul><li><a href="#treatments">Menu</a></li><li><a href="/offers/">Offers</a></li><li><a href="#space">The Space</a></li><li><a href="#faq">FAQ</a></li><li><a href="#visit">Visit</a></li><li><a href="/journal/">Journal</a></li><li><a href="https://www.instagram.com/vana_wellness_spa/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://wa.me/918129662890" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://g.page/r/CfdIXf59w68UEBM/review" target="_blank" rel="noopener">Review us on Google</a></li><li><a href="/spa-near-infopark/">Spa near Infopark</a></li><li><a href="/spa-prices-kakkanad/">Spa price list</a></li></ul></nav>
   </div>
+  <p class="foot-legal">VĀNA Wellness Spa is operated by Vana Serene LLP. Prices in INR.</p>
 </footer>
 
 
