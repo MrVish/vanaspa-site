@@ -37,7 +37,7 @@ REVIEW_COUNT = 42
 # Mirrors the printed treatment booklet.
 MENU = {
     "swedish":     {"name": "Swedish Restore",     "generic": "Swedish massage",     "prices": {60: 2500, 90: 3200}},
-    "aroma":       {"name": "Aromatherapy Calm",   "generic": "Aromatherapy massage", "prices": {60: 2600, 90: 3200}},
+    "aroma":       {"name": "Aromatherapy Calm",   "generic": "Aromatherapy massage", "prices": {60: 2500, 90: 3200}},
     "balinese":    {"name": "Balinese Harmony",    "generic": "Balinese massage",    "prices": {60: 2700, 90: 3500}},
     "deep":        {"name": "Deep Tissue Release", "generic": "Deep tissue massage", "prices": {60: 2800, 90: 3500}, "steam": True},
     "sports":      {"name": "Sports Recovery",     "generic": "Sports massage",      "prices": {60: 3000, 90: 3500}, "steam": True},
@@ -594,7 +594,7 @@ PAGES.append(dict(
 <p>Sixty minutes covers back, legs, arms and shoulders at a comfortable pace. Ninety gives time for the neck, scalp and feet as well, and for the slowness that makes Swedish massage work. For ₹700 more, most people who try 90 don't go back.</p>
 """),
     faqs=[
-        ("How much does a Swedish massage cost at VĀNA?", "₹2,500 for 60 minutes and ₹3,200 for 90 minutes. Aromatherapy Calm is ₹2,600 and ₹3,200."),
+        ("How much does a Swedish massage cost at VĀNA?", "₹2,500 for 60 minutes and ₹3,200 for 90 minutes. Aromatherapy Calm is the same price."),
         ("Is Swedish massage good for a first-timer?", "Yes — it's the one we suggest most often for a first visit. Your therapist will check pressure early on and adjust as you go."),
         ("Can I add a steam?", "Yes, a private 15-minute Steam &amp; Shower is ₹500 and can be added before or after any massage."),
         ("Will I be comfortable?", "Every treatment room is private with its own bath, and you can ask for a female therapist when you book. Tell us anything that matters — injuries, pregnancy, what to avoid."),
@@ -885,13 +885,13 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="aromatherapy-massage-kakkanad",
     title="Aromatherapy Massage in Kakkanad — VĀNA Wellness Spa, near Infopark",
-    description="Aromatherapy massage in Kakkanad, Kochi: essential oils and slow, gentle strokes. 60 min ₹2,600, 90 min ₹3,200. Private rooms near Infopark.",
+    description="Aromatherapy massage in Kakkanad, Kochi: essential oils and slow, gentle strokes. 60 min ₹2,500, 90 min ₹3,200. Private rooms near Infopark.",
     crumb="Aromatherapy massage", crumbs=[("Massage", SITE + "/massage-kakkanad/")],
     card_title="Aromatherapy massage", card_text="Essential oils, slow and gentle. The softest landing.", card_price=price_range("aroma"),
     eyebrow="Aromatherapy Calm · Aromatherapy massage",
     h1="Aromatherapy massage in Kakkanad",
     lede="Aromatherapy Calm is the gentlest massage on our menu: essential oils and slow, unhurried strokes that quiet a busy mind. For the weeks when you need rest more than you need knots worked out.",
-    facts=[(inr(2600), "60 minutes"), (inr(3200), "90 minutes"), ("Gentle", "Slow, soft pressure")],
+    facts=[(inr(2500), "60 minutes"), (inr(3200), "90 minutes"), ("Gentle", "Slow, soft pressure")],
     image="/assets/img/details-oils.jpg", alt="Essential oils and warm linen prepared for an aromatherapy massage at VĀNA Wellness Spa, Kakkanad",
     service=dict(name="Aromatherapy Calm — Aromatherapy massage", type="Aromatherapy massage", keys=["aroma"]),
     body=section("""
@@ -911,10 +911,10 @@ PAGES.append(dict(
 <h2>What happens in your session</h2>
 """ + HOW_IT_WORKS + """
 <h2>60 or 90 minutes?</h2>
-<p>Sixty minutes covers the back, legs, arms and shoulders. Ninety leaves room for the neck, scalp and feet, and for the slowness that makes an aromatherapy massage work — for ₹600 more. Add a private 15-minute Steam &amp; Shower for ₹500.</p>
+<p>Sixty minutes covers the back, legs, arms and shoulders. Ninety leaves room for the neck, scalp and feet, and for the slowness that makes an aromatherapy massage work — for ₹700 more. Add a private 15-minute Steam &amp; Shower for ₹500.</p>
 """),
     faqs=[
-        ("How much is an aromatherapy massage at VĀNA?", "₹2,600 for 60 minutes and ₹3,200 for 90 minutes. Every price is the full price."),
+        ("How much is an aromatherapy massage at VĀNA?", "₹2,500 for 60 minutes and ₹3,200 for 90 minutes. Every price is the full price."),
         ("Aromatherapy or Swedish massage?", "Both are full-body and relaxing. Aromatherapy Calm is slower and gentler, with essential oils; Swedish Restore is a little firmer and more active."),
         ("Is aromatherapy massage good for sleep?", "It's designed to calm rather than to work deep into the muscles, which is why it suits an evening session."),
         ("Can I ask for a female therapist?", "Yes. Tell us on WhatsApp or by phone when you book and we'll arrange it."),
@@ -1197,7 +1197,64 @@ PAGES.append(dict(
     book_msg="Hi, I'd like to book a session for neck and shoulder tension at VĀNA.",
 ))
 
-JOURNAL_POSTS = ["journal/swedish-vs-deep-tissue-massage", "journal/massage-for-neck-and-shoulder-tension-desk-work"]
+PAGES.append(dict(
+    slug="journal/first-spa-visit-what-to-expect",
+    title="Your First Spa Visit: What to Expect | VĀNA, Kakkanad",
+    description="First time at a spa? What happens before, during and after a massage at VĀNA in Kakkanad, what to tell us, and which treatment to start with.",
+    crumb="First visit", crumbs=[("Journal", SITE + "/journal/")],
+    card_title="Your first spa visit", card_text="What happens before, during and after your massage.", card_price="Read the guide",
+    eyebrow="Journal · First visit",
+    h1="Your first spa visit: what to expect",
+    lede="Never had a massage before, or just new to VĀNA? Here's the whole visit in order: what we ask before you come, what happens in the room, and what to do afterwards.",
+    image="/assets/img/balcony-lounge.jpg", alt="The green-view lounge at VĀNA Wellness Spa, Kakkanad",
+    article="2027-01-01", cta2="Step by step", cta2_url="#details",
+    body=section("""
+<h2>Which treatment to start with</h2>
+<ul>
+<li><strong>Not sure:</strong> <a href="/swedish-massage-kakkanad/">Swedish Restore</a>, 60 min ₹2,500. Long, warm strokes over the whole body. It's the one we suggest most often for a first visit.</li>
+<li><strong>Just a short try:</strong> <a href="/head-neck-shoulder-massage-kakkanad/">Head &amp; Scalp</a>, 30 min ₹1,000, or Neck, Back &amp; Shoulders, 30 min ₹1,500.</li>
+<li><strong>You'd rather stay dressed:</strong> <a href="/foot-reflexology-kakkanad/">Reflexology &amp; Foot Restore</a>, 40 min ₹1,400. It only needs your feet and lower legs.</li>
+<li><strong>Coming as a pair:</strong> the <a href="/couples-spa-kakkanad/">Couples Signature</a>, 90 min ₹6,500 for two: a scrub, massage and private steam, side by side, with a therapist each.</li>
+</ul>
+<p>Torn between gentle and firm? Our guide to <a href="/journal/swedish-vs-deep-tissue-massage/">Swedish vs deep tissue</a> explains the difference.</p>
+
+<h2>Booking</h2>
+<p>Book online to see which slots are free, or message us on WhatsApp with a treatment, day and time. If you'd prefer a female therapist, say so when you book.</p>
+<p>Evenings fill first. The last session begins 90 minutes before we close, so that's 7:30 PM Monday to Thursday and 8 PM Friday to Sunday.</p>
+
+<h2>The day before: three short questions</h2>
+<p>We'll ask you three things on WhatsApp: how firm you'd like the pressure, where to focus, and what to avoid. It takes about two minutes.</p>
+<p>This is the moment to mention an injury, a pregnancy, an area you don't want touched, or anything your skin reacts to. Your therapist reads your answers before you arrive.</p>
+
+<h2>When you arrive</h2>
+<p>Come about ten minutes early. Parking is on site at E Tower, and reception is up one flight of stairs. There's no form to fill in, so you can sit in the lounge until your room is ready.</p>
+
+<h2>In the room</h2>
+<p>Every treatment room is private and has its own bath. There is CCTV in the common areas, and never in the rooms.</p>
+<p><strong>What do I wear?</strong> For a full-body massage, undress only as far as you're comfortable. Your therapist steps out while you get ready, and you stay covered throughout, apart from the area being worked on.</p>
+<p>Your therapist will check the pressure early on and adjust as you go. If you'd like it softer or firmer, or want to skip an area or stop, just say so. You don't need to make conversation, and it's fine to fall asleep.</p>
+
+<h2>Afterwards</h2>
+<p>There's a private bath if you'd like a shower. A 10-minute steam and shower is included with Deep Tissue and Sports sessions. With any other massage, you can add a private 15-minute steam and shower for ₹500.</p>
+<p>You can pay by cash, UPI or card, and the price on the <a href="/spa-prices-kakkanad/">price list</a> is the full price. That evening we'll send you a short note on what was worked and what to stretch.</p>
+
+<h2>When to ask a doctor first</h2>
+<p>Massage is not a substitute for medical care. Check with your doctor before you book if you're pregnant, have had recent surgery or an injury, have a fever or a skin infection, have or have had a blood clot, or are being treated for a medical condition.</p>
+
+<h2>Finding us</h2>
+<p>VĀNA is at E Tower, Athani, Kakkanad, a few minutes from Infopark and SmartCity. We're open every day: Monday to Thursday 12 PM to 9 PM, and Friday to Sunday 11 AM to 9:30 PM.</p>
+"""),
+    faqs=[
+        ("Which massage is best for a first visit?", "Swedish, usually. It's the one we suggest most often to first-timers, and your therapist can make it firmer if you'd like."),
+        ("How early should I arrive?", "Ten minutes before your session is enough. Your therapist already has your answers, so there is no form to fill in at reception."),
+        ("Can I ask for a female therapist?", "Yes. Tell us when you book and we'll arrange it."),
+        ("How can I pay?", "Cash, UPI, and credit or debit cards. Every price shown is the full price."),
+    ],
+    related=["swedish-massage-kakkanad", "spa-prices-kakkanad", "journal/swedish-vs-deep-tissue-massage"],
+    book_msg="Hi, I'd like to book my first visit to VĀNA.",
+))
+
+JOURNAL_POSTS = ["journal/first-spa-visit-what-to-expect", "journal/swedish-vs-deep-tissue-massage", "journal/massage-for-neck-and-shoulder-tension-desk-work"]
 
 PAGE_INDEX = {p["slug"]: p for p in PAGES}
 

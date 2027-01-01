@@ -37,7 +37,7 @@ the website:
 | Service name in GBP | Price |
 |---|---|
 | Swedish Massage (Swedish Restore) | ₹2,500 – 3,200 |
-| Aromatherapy Massage (Aromatherapy Calm) | ₹2,600 – 3,200 |
+| Aromatherapy Massage (Aromatherapy Calm) | ₹2,500 – 3,200 |
 | Balinese Massage (Balinese Harmony) | ₹2,700 – 3,500 |
 | Deep Tissue Massage (Deep Tissue Release) | ₹2,800 – 3,500 |
 | Sports Massage (Sports Recovery) | ₹3,000 – 3,500 |
